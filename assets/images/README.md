@@ -1,12 +1,11 @@
 # Repository image assets
 
-This directory is reserved for project graphics.
+Three generated PNG graphics are currently stored in this directory:
 
-Planned assets:
-- `rtl8852au-project-banner.png` — README hero/banner featuring the TP-Link Archer TX20U Plus New.
-- `rtl8852au-project-overview.png` — project overview illustration.
-- `vif-two-interfaces.png` — illustrative VIF overview (not evidence of validation).
-- `build-installation.png` — build/install illustration.
-- `linux-7.2-compatibility.png` — compatibility illustration.
+- `a_collage_style_promotional_computer_graphics_imag.png`
+- `a_polished_high_contrast_cyber_tech_themed_colla.png`
+- `a_polished_tech_themed_collage_poster_in_dark_blue.png`
 
-Generated illustrations must not be treated as proof of feature support. In particular, monitor mode, packet injection and simultaneous VIF operation must be supported by separate practical test records.
+Their filenames suggest promotional or illustrative artwork. They should be visually reviewed before assigning a specific role or placing one in the README.
+
+**Evidence note:** Generated artwork is illustrative only. It is not a photograph of a verified test setup, a driver diagnostic, or proof of feature support. In particular, monitor mode, packet injection and simultaneous VIF operation require separate practical test records.
