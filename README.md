@@ -1,12 +1,39 @@
 # RTL8852AU-Kali-Linux-Project
 
+![Kali Linux](https://img.shields.io/badge/platform-Kali_Linux-557C94?logo=kalilinux&logoColor=white) ![Kernel](https://img.shields.io/badge/kernel-7.2.15-525252) ![Chipset](https://img.shields.io/badge/chipset-RTL8852AU-blue) ![Status](https://img.shields.io/badge/project-technical_testing-orange)
+
 ![RTL8852AU project banner](assets/images/a_collage_style_promotional_computer_graphics_imag.png)
 
 Development, compatibility testing and technical documentation for the TP-Link Archer TX20U Plus New (AX1800) USB Wi-Fi adapter using the Realtek RTL8852AU chipset on Kali Linux.
 
 The project focuses on Linux kernel compatibility, driver build and installation, multiple virtual wireless interfaces (VIF), monitor mode and packet-injection testing.
 
-> **Image note:** The graphics planned for this repository are illustrative. They are not test evidence and do not establish feature support. Practical results are documented separately.
+> **Image note:** The graphics in this repository are illustrative. They are not test evidence and do not establish feature support. Practical results are documented separately.
+
+## Contents
+
+- [Project collaboration](#project-collaboration)
+- [Project visual overview](#project-visual-overview)
+- [Hardware and test environment](#hardware-and-test-environment)
+- [Current recorded driver state](#current-recorded-driver-state)
+- [Interface and feature testing](#interface-and-feature-testing)
+- [Build and installation](#build-and-installation)
+- [Linux 7.2 compatibility](#linux-72-compatibility)
+- [Project goals](#project-goals)
+- [Reproducibility and safety notes](#reproducibility-and-safety-notes)
+- [Build and installation guide](#build-and-installation-guide)
+- [Documentation](#documentation)
+- [Disclaimer](#disclaimer)
+
+## Project snapshot
+
+| Area | Snapshot |
+|---|---|
+| <strong>Target adapter</strong> | TP-Link Archer TX20U Plus New (AX1800), USB ID `2357:013f` |
+| <strong>Target system</strong> | Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64` |
+| <strong>Recorded observations</strong> | Driver loaded; two interfaces observed; scan on `wlan1` successful |
+| <strong>Remaining validation</strong> | Full concurrent VIF behaviour, monitor mode and packet injection |
+
 
 ## Project collaboration
 
@@ -85,9 +112,13 @@ This table will be updated as further tests are completed. No feature is describ
 
 ## Build and installation
 
+The project documents the driver preparation and installation workflow, along with the recorded environment and verification checks. The exact source revision and configuration matter when reproducing results.
+
 ![Illustrative build and installation graphic](assets/images/a_polished_high_contrast_cyber_tech_themed_colla.png)
 
 ## Linux 7.2 compatibility
+
+Compatibility work was recorded for the Linux 7.2 kernel series. The notes distinguish source-preparation adjustments from confirmed runtime feature support.
 
 ![Illustrative Linux 7.2 compatibility graphic](assets/images/a_polished_tech_themed_collage_poster_in_dark_blue.png)
 
