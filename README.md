@@ -91,6 +91,68 @@ This table will be updated as further tests are completed. No feature is describ
 - Wireless testing must be performed only on networks and devices that the tester owns or has explicit permission to assess.
 - Do not assume that results from one kernel or adapter revision apply to another.
 
+## Build and installation guide
+
+> **Scope:** The following is a general reproducible workflow for the prepared RTL8852AU source tree. It is not presented as a verbatim command log from the original build. Review the source tree's own instructions before running installation commands. The recorded source tree was `rtl8852au-1.18.0`; the recorded installed module version was separately identified as `v1.15.0.1-0-g487ee886.20210714`.
+
+### 1. Confirm the kernel
+
+```bash
+uname -r
+uname -m
+```
+
+The recorded target environment was Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64`, architecture `x86_64`.
+
+### 2. Install build prerequisites
+
+Refresh package metadata and install the compiler/build tools and matching kernel headers:
+
+```bash
+sudo apt update
+sudo apt install build-essential linux-headers-$(uname -r)
+```
+
+### 3. Prepare the source tree
+
+Extract the project source archive and enter the driver source directory. In the recorded preparation, the source directory was:
+
+```
+rtl8852au-1.18.0
+```
+
+Use the source tree's README and Makefile to review configuration options before building.
+
+### 4. Review configuration and build
+
+The recorded configuration included RTL8852A and USB support, monitor-support and Wi-Fi 6 options, with concurrent mode disabled. Linux 7.2 compatibility adjustments were also recorded.
+
+Build instructions can vary by source revision. Follow the build target documented in the source tree; do not assume commands from a different RTL8852AU fork or revision are interchangeable.
+
+### 5. Install and refresh module information
+
+Use the installation procedure documented by the exact source revision. If the module is installed manually, ensure it is placed for the running kernel and refresh module dependency information as appropriate. Installation details should be recorded alongside the build.
+
+### 6. Verify the installed driver
+
+After installation, record and check the results:
+
+```bash
+uname -r
+lsmod | grep 8852au
+modinfo 8852au
+```
+
+With the USB adapter attached, also verify device recognition and interface detection. The project's recorded installation used the module path:
+
+```
+/lib/modules/7.2.15+kali-amd64/extra/8852au.ko
+```
+
+### 7. Record test results
+
+Record the kernel, source revision, configuration, module version and actual results for interface detection, scanning and each separately tested feature. Two interface names alone do not establish full concurrent operation.
+
 ## Documentation
 
 - [Final Technical Report](FINAL-TECHNICAL-REPORT.md) — consolidated technical record, environment, driver configuration, interface observations, validation status and limitations.
