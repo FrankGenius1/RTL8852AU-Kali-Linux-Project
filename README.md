@@ -1,14 +1,22 @@
 # RTL8852AU-Kali-Linux-Project
 
+![RTL8852AU project banner](assets/images/rtl8852au-project-banner.png)
+
 Development, compatibility testing and technical documentation for the TP-Link Archer TX20U Plus New (AX1800) USB Wi-Fi adapter using the Realtek RTL8852AU chipset on Kali Linux.
 
 The project focuses on Linux kernel compatibility, driver build and installation, multiple virtual wireless interfaces (VIF), monitor mode and packet-injection testing.
+
+> **Image note:** The graphics planned for this repository are illustrative. They are not test evidence and do not establish feature support. Practical results are documented separately.
 
 ## Project collaboration
 
 Maintained by **FrankGenius1**, with AI-assisted research, troubleshooting and documentation support from **ChatGPT (OpenAI)**, under the personal collaboration name **Genius**, assigned by the project owner.
 
 This wording describes the project's collaboration workflow; it does not imply that OpenAI owns, sponsors or officially endorses this repository.
+
+## Project visual overview
+
+![Project overview illustration](assets/images/rtl8852au-project-overview.png)
 
 ## Hardware and test environment
 
@@ -51,6 +59,8 @@ The tested build configuration included:
 
 ## Interface and feature testing
 
+![Illustrative VIF two-interface diagram](assets/images/vif-two-interfaces.png)
+
 The following observations have been recorded during the project:
 
 - After loading the driver with the USB adapter attached, two wireless interfaces, `wlan0` and `wlan1`, were detected.
@@ -72,6 +82,14 @@ The following observations have been recorded during the project:
 | Packet injection | Requires documented practical validation |
 
 This table will be updated as further tests are completed. No feature is described as fully supported solely because a driver option is enabled or an interface appears.
+
+## Build and installation
+
+![Illustrative build and installation graphic](assets/images/build-installation.png)
+
+## Linux 7.2 compatibility
+
+![Illustrative Linux 7.2 compatibility graphic](assets/images/linux-7.2-compatibility.png)
 
 ## Project goals
 
@@ -157,6 +175,7 @@ Record the kernel, source revision, configuration, module version and actual res
 
 - [Final Technical Report](FINAL-TECHNICAL-REPORT.md) — consolidated technical record, environment, driver configuration, interface observations, validation status and limitations.
 - [Linux 7.2 Compatibility Notes](LINUX-7.2-COMPATIBILITY.md) — summary of recorded source-preparation compatibility adjustments and verification limits.
+- [Image asset guide](assets/images/README.md) — planned graphics and image usage notes.
 
 Additional chapters, test logs and build instructions will be added as they are reviewed and verified.
 
