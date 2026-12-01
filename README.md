@@ -498,3 +498,8 @@ this repository is released under the same licence.
 ```
 SPDX-License-Identifier: GPL-2.0
 ```
+
+
+## Dual-interface test observations
+
+Recorded observations for the TP-Link Archer TX20U Plus New (USB ID 2357:013f) in Kali Linux 2026.3 / Linux 7.2.15 include recognition of two WLAN interfaces (`wlan0` and `wlan1`) and a successful scan on `wlan1`. These observations do not alone establish every simultaneous interface mode or packet-injection capability. See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md) for scope and reproducibility details.
