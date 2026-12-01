@@ -6,7 +6,7 @@ This repository combines RTL8852AU driver-source material and technical document
 
 ## Source provenance
 
-The current README and release notes contain explicit references to the upstream community project [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build), including its fork history, kernel compatibility work, contributors and release notes. Those upstream changes and claims must remain attributed to their original authors. This repository should not imply that all upstream patches, CI results, hardware tests, dashboard components or maintenance work were created or independently reproduced by this project.
+Some imported upstream documentation and release-history files in this repository refer to the community project [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build), including its kernel compatibility work, contributors and release notes. Those changes and claims remain attributable to their original authors. The project README has been narrowed to this repository's own scope and recorded observations. Do not imply that upstream patches, CI results, hardware tests, dashboard components or maintenance work were created or independently reproduced by this project.
 
 The repository also contains `rtl8852au-source-bundle.zip`. Its exact contents and relationship to the source tree used in the local test have not yet been independently verified. Treat it as an available archive, not as a verified reproducible release package, until its contents, version and checksum are checked.
 
