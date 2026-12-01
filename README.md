@@ -1,6 +1,6 @@
 # RTL8852AU-Kali-Linux-Project
 
-![RTL8852AU project banner](assets/images/rtl8852au-project-banner.png)
+![RTL8852AU project banner](assets/images/a_collage_style_promotional_computer_graphics_imag.png)
 
 Development, compatibility testing and technical documentation for the TP-Link Archer TX20U Plus New (AX1800) USB Wi-Fi adapter using the Realtek RTL8852AU chipset on Kali Linux.
 
@@ -16,7 +16,7 @@ This wording describes the project's collaboration workflow; it does not imply t
 
 ## Project visual overview
 
-![Project overview illustration](assets/images/rtl8852au-project-overview.png)
+![Project overview illustration](assets/images/a_polished_high_contrast_cyber_tech_themed_colla.png)
 
 ## Hardware and test environment
 
@@ -59,7 +59,7 @@ The tested build configuration included:
 
 ## Interface and feature testing
 
-![Illustrative VIF two-interface diagram](assets/images/vif-two-interfaces.png)
+![Illustrative VIF two-interface diagram](assets/images/a_polished_tech_themed_collage_poster_in_dark_blue.png)
 
 The following observations have been recorded during the project:
 
@@ -85,11 +85,11 @@ This table will be updated as further tests are completed. No feature is describ
 
 ## Build and installation
 
-![Illustrative build and installation graphic](assets/images/build-installation.png)
+![Illustrative build and installation graphic](assets/images/a_polished_high_contrast_cyber_tech_themed_colla.png)
 
 ## Linux 7.2 compatibility
 
-![Illustrative Linux 7.2 compatibility graphic](assets/images/linux-7.2-compatibility.png)
+![Illustrative Linux 7.2 compatibility graphic](assets/images/a_polished_tech_themed_collage_poster_in_dark_blue.png)
 
 ## Project goals
 
