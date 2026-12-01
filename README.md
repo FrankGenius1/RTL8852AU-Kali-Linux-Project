@@ -93,7 +93,9 @@ This table will be updated as further tests are completed. No feature is describ
 
 ## Documentation
 
-Further project chapters, test logs, build instructions and final validation reports will be added as they are reviewed and verified.
+- [Final Technical Report](FINAL-TECHNICAL-REPORT.md) — consolidated technical record, environment, driver configuration, interface observations, validation status and limitations.
+
+Additional chapters, test logs and build instructions will be added as they are reviewed and verified.
 
 ## Disclaimer
 
