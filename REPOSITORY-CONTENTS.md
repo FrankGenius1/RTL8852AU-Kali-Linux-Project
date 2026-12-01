@@ -9,7 +9,7 @@ The default branch currently contains:
 - Project graphics under `assets/images/`.
 - Driver-related top-level build and packaging files, including `Makefile`, `dkms.conf`, and DKMS helper scripts.
 
-The extracted driver source directories (for example, `core/`, `hal/`, `phl/`, and `os_dep/`) are not present as separate top-level directories in the current repository tree. They may be contained inside the ZIP archive, but that has not yet been verified.
+The extracted driver source directories (for example, `core/`, `hal/`, `phl/`, and `os_dep/`) are not present as separate top-level directories in the current repository tree. They may be contained inside the ZIP archive, but that has not yet been verified. The presence of individual top-level build or packaging files does not establish that the repository root is a complete, independently buildable driver source tree.
 
 ## Archive verification still required
 
