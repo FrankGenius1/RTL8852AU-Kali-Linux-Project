@@ -52,7 +52,7 @@ The module reported the version string:
 v1.15.0.1-0-g487ee886.20210714
 ```
 
-The source-tree designation and the installed module version string are different records; they are not presented as interchangeable version identifiers.
+The source-tree designation and the installed module version string are different records; they are not presented as interchangeable version identifiers. The uploaded repository archive is package version `1.18.0`, while the recorded installed module reports `v1.15.0.1-0-g487ee886.20210714`. The available evidence does not yet prove that this archive produced that installed module.
 
 The recorded source/build preparation included Linux 7.2 compatibility adjustments.
 
@@ -66,7 +66,7 @@ The relevant recorded Makefile settings included:
 - `CONFIG_WIFI_MONITOR=y`
 - `CONFIG_WIFI_6=y`
 
-Other interface types such as PCI, SDIO and GSPI were disabled in the recorded configuration.
+Other interface types such as PCI, SDIO and GSPI were disabled in the recorded configuration. Inspection of the uploaded archive confirmed that its Makefile also sets `CONFIG_CONCURRENT_MODE=n`; `include/drv_conf.h` consequently defaults `CONFIG_IFACE_NUMBER` to 1, and `ioctl_cfg80211.c` only advertises interface combinations when that count is at least 2.
 
 **Configuration caveat:** The concurrent-mode setting was disabled in this recorded build configuration. The presence of multiple interface names during driver operation should not be interpreted as proof that every simultaneous VIF configuration or concurrent use case has been validated with this exact build.
 
@@ -115,7 +115,15 @@ Each feature needs its own practical test record, including the exact configurat
 
 The statuses above are deliberately conservative. Driver configuration flags, interface detection and practical validation are distinct types of evidence.
 
-## 8. Project development approach
+## 8. Source archive inspection
+
+The repository archive `rtl8852au-source-bundle.zip` was inspected directly. It contains 947 ZIP entries under `rtl8852au-1.18.0/`; its ZIP integrity test passed. The archive's internal firmware checksum matched the included firmware file. The uploaded file's Git blob SHA-1 also matched the GitHub repository object, confirming byte-for-byte identity with the stored archive.
+
+The archive SHA-256 is `86d6196964b97721fdb85fe7259768635b3b80411c42f1368cee6f666eb2c760`. A clean extraction/build has not yet been performed. The relationship between this archive and the exact source tree used for the earlier installed module remains unconfirmed.
+
+The archive's default concurrent-mode setting is disabled. Therefore, the earlier observation of two interface names cannot be used as proof that this archive's default build supports concurrent dual-interface operation. A separate, explicitly configured and reproducible test is required.
+
+## 9. Project development approach
 
 The investigation used a staged approach:
 
@@ -129,7 +137,7 @@ The investigation used a staged approach:
 
 This separation makes it easier to distinguish build success, driver recognition, interface exposure and actual feature performance.
 
-## 9. Limitations and reproducibility
+## 10. Limitations and reproducibility
 
 Results can vary depending on:
 
@@ -144,7 +152,7 @@ For future tests, record the kernel version, source revision, configuration, tes
 
 Wireless tests should be conducted only on equipment and networks owned by the tester or for which explicit authorization has been obtained.
 
-## 10. Conclusion
+## 11. Conclusion
 
 The project has recorded a driver installation for the RTL8852AU adapter in the Kali Linux 2026.3 environment using kernel `7.2.15+kali-amd64`. The adapter was observed exposing two wireless interfaces, and scanning on `wlan1` was successful in a recorded test.
 
