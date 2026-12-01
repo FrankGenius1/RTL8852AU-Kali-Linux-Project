@@ -1,12 +1,13 @@
-# Firmware blob checksums for rtl8852au-build
+# SHA-256 checksum status
 #
-# Verify with:    sha256sum -c CHECKSUMS.sha256
-# Regenerate:     find phl -name "*.xz" -type f -exec sha256sum {} \; > CHECKSUMS.sha256
+# No checksum for rtl8852au-source-bundle.zip is published yet.
+# The archive has not been independently downloaded and verified in this
+# repository, so do not substitute a Git object ID for its SHA-256 digest.
 #
-# These are the binary firmware blobs distributed alongside the driver
-# source. They originate from the upstream Realtek vendor release
-# (v1.15.0.1) and are unchanged in this fork — the SHA256 below should
-# never change in this repository without an accompanying commit message
-# that explains *why* (e.g. a firmware bump from Realtek).
-
-23780cd2136ff7174184926d193e1a99557d4060bbea9f4c28fb221c8137de15  phl/hal_g6/mac/fw_ax/rtl8852a/hal8852a_fw.c.xz
+# The firmware checksum from the upstream source tree is intentionally not
+# listed here: the referenced phl/... firmware file is not present as an
+# extracted file in this repository. Re-add that entry only after the source
+# archive has been inspected and the exact file has been verified.
+#
+# Once the archive is verified, add its actual digest in standard format:
+# <64-hex-character SHA-256>  rtl8852au-source-bundle.zip
