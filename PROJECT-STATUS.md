@@ -13,7 +13,7 @@ The adapter was recognized and two WLAN interfaces (`wlan0` and `wlan1`) were ob
 ## Evidence limits
 This status records interface enumeration and scan observations. It does not prove all concurrent interface combinations, sustained simultaneous operation, monitor-mode stability, or packet injection. Those need separate, reproducible tests.
 
-The source archive's default Makefile configuration has `CONFIG_CONCURRENT_MODE = n`. In `include/drv_conf.h`, that results in `CONFIG_IFACE_NUMBER = 1`; the concurrent interface-combination advertisement in `ioctl_cfg80211.c` is only compiled when the interface count is at least two. Therefore, the two observed interface names must not be attributed to a build of this archive with its unchanged default configuration. The exact relationship between the installed module recorded earlier and this archive still needs to be established.
+The source archive's default Makefile configuration has `CONFIG_CONCURRENT_MODE = n`. In `include/drv_conf.h`, that results in `CONFIG_IFACE_NUMBER = 1`; the concurrent interface-combination advertisement in `ioctl_cfg80211.c` is only compiled when the interface count is at least two. Therefore, the two observed interface names must not be attributed to a build of this archive with its unchanged default configuration. The exact relationship between the installed module recorded earlier and this archive still needs to be established. A Makefile dry-run in the inspection environment confirmed that `make CONFIG_CONCURRENT_MODE=y` overrides the default and adds the concurrent-mode compiler define; this is not a kernel build or hardware test.
 
 See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md) for details.
 
