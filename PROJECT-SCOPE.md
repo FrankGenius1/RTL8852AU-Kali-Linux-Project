@@ -25,6 +25,8 @@ See [PROJECT-STATUS.md](PROJECT-STATUS.md), [DUAL-INTERFACE-OBSERVATIONS.md](DUA
 
 The observations above do not by themselves prove simultaneous independent operation of both interfaces, all concurrent VIF mode combinations, sustained stability, monitor-mode reliability or successful packet injection. These require separate, repeatable tests with logs and configuration details.
 
+For a file-by-file view of the current repository and the remaining archive checks, see [REPOSITORY-CONTENTS.md](REPOSITORY-CONTENTS.md).
+
 ## Publication rule
 
 Before creating a binary release, verify the source archive against the exact tested source tree, record its version and SHA-256, and document the build configuration. Keep upstream attribution and licence notices intact. Do not describe an unverified archive as the final tested driver.
