@@ -1,20 +1,12 @@
-> **Project-specific test record:** This repository also documents independent tests of a TP-Link Archer TX20U Plus New (USB ID `2357:013f`) on Kali Linux 2026.3 / kernel `7.2.15+kali-amd64`. Two interface names (`wlan0`, `wlan1`) were observed and a scan on `wlan1` succeeded. These observations do not prove every concurrent VIF mode, monitor-mode reliability or packet injection. The driver-source history and kernel patches described below include work from the upstream [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build) project and must retain their original attribution. See [project scope and provenance](PROJECT-SCOPE.md) and [project test status](PROJECT-STATUS.md).
+# RTL8852AU Kali Linux Project
+
+**Independent hardware investigation and technical documentation**
+
+This repository documents the RTL8852AU USB Wi-Fi driver source, its upstream provenance, and project-specific testing with the TP-Link Archer TX20U Plus New on Kali Linux. The driver source and compatibility work described here include contributions from the upstream [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build) project; this repository does not claim ownership of that upstream work.
+
+[Project scope and source provenance](PROJECT-SCOPE.md) · [Project status](PROJECT-STATUS.md) · [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md)
 
 ---
-
-# rtl8852au-build
-
-**English** | [Nederlands](README.nl.md)
-
-[![CI](https://github.com/WimLee115/rtl8852au-build/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/WimLee115/rtl8852au-build/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/WimLee115/rtl8852au-build?sort=semver&label=release&color=0a7ea4)](https://github.com/WimLee115/rtl8852au-build/releases/latest)
-[![Kernel](https://img.shields.io/badge/kernel-6.1%20%E2%80%93%207.2-informational.svg)](#compatibility)
-[![License: GPL-2.0](https://img.shields.io/badge/license-GPL--2.0-blue.svg)](LICENSE)
-[![DKMS](https://img.shields.io/badge/DKMS-supported-brightgreen.svg)](#dkms-install)
-[![WiFi 6](https://img.shields.io/badge/WiFi%206-AX1800-0a7ea4.svg)](#supported-devices)
-[![Stars](https://img.shields.io/github/stars/WimLee115/rtl8852au-build?style=flat&color=f5b953)](https://github.com/WimLee115/rtl8852au-build/stargazers)
-
-**📡 Website & docs: <https://wimlee115.github.io/rtl8852au-build/>**
 
 Out-of-tree Linux driver for USB WiFi adapters based on the Realtek
 **RTL8852AU** and **RTL8832AU** (WiFi 6, AX1800) chipsets. The upstream
