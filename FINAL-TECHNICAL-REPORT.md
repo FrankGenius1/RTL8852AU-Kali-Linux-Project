@@ -121,7 +121,7 @@ The repository archive `rtl8852au-source-bundle.zip` was inspected directly. It 
 
 The archive SHA-256 is `86d6196964b97721fdb85fe7259768635b3b80411c42f1368cee6f666eb2c760`. A clean extraction/build has not yet been performed. The relationship between this archive and the exact source tree used for the earlier installed module remains unconfirmed.
 
-The archive's default concurrent-mode setting is disabled. Therefore, the earlier observation of two interface names cannot be used as proof that this archive's default build supports concurrent dual-interface operation. A separate, explicitly configured and reproducible test is required.
+The archive's default concurrent-mode setting is disabled. A Makefile dry-run confirmed that passing `CONFIG_CONCURRENT_MODE=y` overrides the default and adds `-DCONFIG_CONCURRENT_MODE`; `drv_conf.h` then defaults `CONFIG_IFACE_NUMBER` to 2. The cfg80211 combination table advertises a maximum of two interfaces and one different channel. This is a static configuration finding only: no target-kernel build or hardware concurrency test has yet been performed. Therefore, the earlier observation of two interface names cannot be used as proof of simultaneous dual-interface operation. A separate, explicitly configured and reproducible test is required.
 
 ## 9. Project development approach
 
