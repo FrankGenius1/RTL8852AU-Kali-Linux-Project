@@ -25,6 +25,18 @@ The project focuses on Linux kernel compatibility, driver build and installation
 - [Documentation](#documentation)
 - [Disclaimer](#disclaimer)
 
+
+## Project gallery
+
+<p align="center">
+  <img src="assets/images/a_collage_style_promotional_computer_graphics_imag.png" width="90%" alt="RTL8852AU project overview">
+</p>
+
+<p align="center">
+  <img src="assets/images/a_polished_high_contrast_cyber_tech_themed_colla.png" width="45%" alt="RTL8852AU cyber tech illustration">
+  <img src="assets/images/a_polished_tech_themed_collage_poster_in_dark_blue.png" width="45%" alt="RTL8852AU technical poster">
+</p>
+
 ## Project snapshot
 
 | Area | Snapshot |
