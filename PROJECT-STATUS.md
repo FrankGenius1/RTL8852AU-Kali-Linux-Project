@@ -16,4 +16,4 @@ This status records interface enumeration and scan observations. It does not cla
 See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md) for details.
 
 ## Source archive
-The original driver source archive still needs to be added as a release asset or repository upload after its exact file and contents are verified. Do not substitute an unrelated ZIP or backup archive.
+The repository currently contains `rtl8852au-source-bundle.zip` (approximately 11.25 MB). Its exact contents and relationship to the source tree used for the recorded test have not yet been verified. It is linked from the README, but is not attached to release v0.1.0 as a binary release asset. Do not describe it as the final tested source until its contents, version and checksum have been checked.
