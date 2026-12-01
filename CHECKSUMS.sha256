@@ -1,13 +1,5 @@
-# SHA-256 checksum status
+# SHA-256 checksums
+# Verify from the repository root with: sha256sum -c CHECKSUMS.sha256
 #
-# No checksum for rtl8852au-source-bundle.zip is published yet.
-# The archive has not been independently downloaded and verified in this
-# repository, so do not substitute a Git object ID for its SHA-256 digest.
-#
-# The firmware checksum from the upstream source tree is intentionally not
-# listed here: the referenced phl/... firmware file is not present as an
-# extracted file in this repository. Re-add that entry only after the source
-# archive has been inspected and the exact file has been verified.
-#
-# Once the archive is verified, add its actual digest in standard format:
-# <64-hex-character SHA-256>  rtl8852au-source-bundle.zip
+# The source archive was downloaded and inspected. Its SHA-256 digest is:
+86d6196964b97721fdb85fe7259768635b3b80411c42f1368cee6f666eb2c760  rtl8852au-source-bundle.zip
