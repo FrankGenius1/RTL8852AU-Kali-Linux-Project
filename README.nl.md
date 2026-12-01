@@ -21,7 +21,7 @@ In de vastgelegde omgeving Kali Linux Rolling 2026.3 / kernel `7.2.15+kali-amd64
 
 De repository bevat [`rtl8852au-source-bundle.zip`](rtl8852au-source-bundle.zip) (ongeveer 11,25 MB). Gebruik in GitHub de optie **Download raw file** om het archief op te halen.
 
-**Verificatie van het archief moet nog plaatsvinden.** De interne bestandsstructuur, de exacte relatie met de broncode die bij de vastgelegde tests is gebruikt, en een schone extractie/build zijn nog niet gecontroleerd. Het archief mag daarom nog niet worden beschouwd als een bevestigde reproduceerbare release. Het is niet als asset toegevoegd aan GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0); die release is een documentatiemijlpaal.
+**Inspectie van het archief is afgerond; buildverificatie staat nog open.** De ZIP heeft de integriteitstest doorstaan en bevat de broncodemap `rtl8852au-1.18.0/`. De SHA-256 staat in [CHECKSUMS.sha256](CHECKSUMS.sha256). De firmwarechecksum in het archief komt overeen met het opgenomen firmwarebestand. De standaardinstelling in de Makefile van het archief is echter `CONFIG_CONCURRENT_MODE = n`; daardoor wordt `CONFIG_IFACE_NUMBER` standaard 1. Dit is geen configuratie voor gelijktijdige dual-interfacewerking. Een schone extractie/build en bevestiging dat dit archief overeenkomt met de eerder geïnstalleerde module moeten nog worden uitgevoerd. Het archief is niet als asset toegevoegd aan GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0); die release blijft een documentatiemijlpaal.
 
 ## Documentatie
 
