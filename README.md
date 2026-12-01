@@ -156,6 +156,7 @@ Record the kernel, source revision, configuration, module version and actual res
 ## Documentation
 
 - [Final Technical Report](FINAL-TECHNICAL-REPORT.md) — consolidated technical record, environment, driver configuration, interface observations, validation status and limitations.
+- [Linux 7.2 Compatibility Notes](LINUX-7.2-COMPATIBILITY.md) — summary of recorded source-preparation compatibility adjustments and verification limits.
 
 Additional chapters, test logs and build instructions will be added as they are reviewed and verified.
 
