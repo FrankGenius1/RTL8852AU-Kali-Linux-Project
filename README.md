@@ -21,7 +21,7 @@ In the recorded Kali Linux Rolling 2026.3 / kernel `7.2.15+kali-amd64` environme
 
 The repository contains [`rtl8852au-source-bundle.zip`](rtl8852au-source-bundle.zip) (approximately 11.25 MB). Use GitHub's **Download raw file** option to retrieve it.
 
-**Archive verification is still pending.** Its internal file tree, exact relationship to the source tree used in the recorded tests, and a clean extraction/build have not yet been verified. The archive must therefore not be treated as a confirmed reproducible release. It is not attached as an asset to GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0), which is a documentation milestone.
+**Archive inspection completed; build verification remains pending.** The ZIP passed an integrity test and contains the `rtl8852au-1.18.0/` source tree. Its SHA-256 is recorded in [CHECKSUMS.sha256](CHECKSUMS.sha256). The firmware checksum included in the archive matches its firmware file. However, the archive's default Makefile sets `CONFIG_CONCURRENT_MODE = n`, which defaults `CONFIG_IFACE_NUMBER` to 1. This is not a concurrent dual-interface build configuration. A clean extraction/build and confirmation that this archive corresponds to the previously installed module are still outstanding. The archive is not attached as an asset to GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0), which remains a documentation milestone.
 
 ## Documentation
 
