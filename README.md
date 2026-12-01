@@ -1,227 +1,500 @@
-# RTL8852AU-Kali-Linux-Project
+# rtl8852au-build
 
-![Kali Linux](https://img.shields.io/badge/platform-Kali_Linux-557C94?logo=kalilinux&logoColor=white) ![Kernel](https://img.shields.io/badge/kernel-7.2.15-525252) ![Chipset](https://img.shields.io/badge/chipset-RTL8852AU-blue) ![Status](https://img.shields.io/badge/project-technical_testing-orange)
+**English** | [Nederlands](README.nl.md)
 
-![RTL8852AU project banner](assets/images/a_collage_style_promotional_computer_graphics_imag.png)
+[![CI](https://github.com/WimLee115/rtl8852au-build/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/WimLee115/rtl8852au-build/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/WimLee115/rtl8852au-build?sort=semver&label=release&color=0a7ea4)](https://github.com/WimLee115/rtl8852au-build/releases/latest)
+[![Kernel](https://img.shields.io/badge/kernel-6.1%20%E2%80%93%207.2-informational.svg)](#compatibility)
+[![License: GPL-2.0](https://img.shields.io/badge/license-GPL--2.0-blue.svg)](LICENSE)
+[![DKMS](https://img.shields.io/badge/DKMS-supported-brightgreen.svg)](#dkms-install)
+[![WiFi 6](https://img.shields.io/badge/WiFi%206-AX1800-0a7ea4.svg)](#supported-devices)
+[![Stars](https://img.shields.io/github/stars/WimLee115/rtl8852au-build?style=flat&color=f5b953)](https://github.com/WimLee115/rtl8852au-build/stargazers)
 
-Development, compatibility testing and technical documentation for the TP-Link Archer TX20U Plus New (AX1800) USB Wi-Fi adapter using the Realtek RTL8852AU chipset on Kali Linux.
+**📡 Website & docs: <https://wimlee115.github.io/rtl8852au-build/>**
 
-The project focuses on Linux kernel compatibility, driver build and installation, multiple virtual wireless interfaces (VIF), monitor mode and packet-injection testing.
+Out-of-tree Linux driver for USB WiFi adapters based on the Realtek
+**RTL8852AU** and **RTL8832AU** (WiFi 6, AX1800) chipsets. The upstream
+vendor source (`v1.15.0.1-2`) no longer compiles on modern kernels; this
+fork carries a set of targeted patches that restore the build on kernels
+6.17 and newer and fix several runtime issues that surfaced under
+sanitizer-enabled kernels.
 
-> **Image note:** The graphics in this repository are illustrative. They are not test evidence and do not establish feature support. Practical results are documented separately.
+The fork's scope is deliberately narrow: keep the driver building,
+keep monitor-mode reliable, and stay close to the vendor source so
+upstream changes can be re-applied later.
 
-## Contents
+### Why this fork?
 
-- [Project collaboration](#project-collaboration)
-- [Project visual overview](#project-visual-overview)
-- [Hardware and test environment](#hardware-and-test-environment)
-- [Current recorded driver state](#current-recorded-driver-state)
-- [Interface and feature testing](#interface-and-feature-testing)
-- [Build and installation](#build-and-installation)
-- [Linux 7.2 compatibility](#linux-72-compatibility)
-- [Project goals](#project-goals)
-- [Reproducibility and safety notes](#reproducibility-and-safety-notes)
-- [Build and installation guide](#build-and-installation-guide)
-- [Documentation](#documentation)
-- [Disclaimer](#disclaimer)
+- **It builds on current kernels.** Twelve version-gated compatibility
+  patches carry the vendor source across the 6.17+ API removals; CI
+  compiles it against distro kernels *and* the latest kernel.org stable
+  and longterm releases, so regressions on the supported line are caught
+  early. Verified up to **Linux 7.2.15** — a clean build plus a real DKMS
+  autoinstall. Kernel 7.1.0 broke the cfg80211 station/key callbacks
+  (`net_device` → `wireless_dev`) and the pppoe bridge-extension structs
+  behind `CONFIG_RTW_BR_EXT`; 7.2 then removed `strncpy`, dropped the
+  `WIPHY_FLAG_SUPPORTS_5_10_MHZ` wiphy flag, and added an `rx_addr`
+  parameter to `remain_on_channel`. **Kernel 7.2 builds**; the two
+  cfg80211 changes are detected by asking the kernel's own headers
+  rather than by reading `LINUX_VERSION_CODE`, so a distro that
+  backports either one early is handled too.
+- **Monitor mode that stays up.** Four separate fixes for the RX-path
+  crashes that plagued the vendor driver — UBSAN out-of-bounds, a
+  NULL-deref, an SKB use-after-free, and a race/double-free — plus a
+  hardware-validated fix for the `rmmod`-while-associated kernel panic.
+- **Batteries included.** Idempotent DKMS install, a loopback-only Flask
+  dashboard with per-host auth, a `unittest` suite that exercises the
+  live adapter, hash-locked Python deps, firmware-blob checksums, and
+  bilingual (EN/NL) docs.
+- **Close to upstream.** One logical change per commit, vendor code
+  style preserved, every post-baseline fix exported as a standalone
+  `git format-patch` in [`patches/`](patches/) so it can be re-applied
+  or upstreamed.
 
+> **⭐ Found this useful? [Star the repo](https://github.com/WimLee115/rtl8852au-build)** — it is the single biggest signal that keeps the fork maintained, and helps other people with the same adapter find a driver that actually builds. Got the hardware working? [Open a hardware report](https://github.com/WimLee115/rtl8852au-build/issues/new?template=hardware_support.yml) so your device can move from *Recognised* to *Tested*.
 
-## Project gallery
+---
 
-<p align="center">
-  <img src="assets/images/a_collage_style_promotional_computer_graphics_imag.png" width="90%" alt="RTL8852AU project overview">
-</p>
+## Table of contents
 
-<p align="center">
-  <img src="assets/images/a_polished_high_contrast_cyber_tech_themed_colla.png" width="45%" alt="RTL8852AU cyber tech illustration">
-  <img src="assets/images/a_polished_tech_themed_collage_poster_in_dark_blue.png" width="45%" alt="RTL8852AU technical poster">
-</p>
+- [What this fork changes](#what-this-fork-changes)
+- [Install](#install)
+- [DKMS install](#dkms-install)
+- [Supported devices](#supported-devices)
+- [Patch set](#patch-set)
+- [Web dashboard](#web-dashboard)
+- [Test suite](#test-suite)
+- [Compatibility](#compatibility)
+- [Troubleshooting](#troubleshooting)
+- [Security](#security)
+- [Contributing](#contributing)
+- [Credits](#credits)
+- [License](#license)
 
-## Project snapshot
+---
 
-| Area | Snapshot |
-|---|---|
-| <strong>Target adapter</strong> | TP-Link Archer TX20U Plus New (AX1800), USB ID `2357:013f` |
-| <strong>Target system</strong> | Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64` |
-| <strong>Recorded observations</strong> | Driver loaded; two interfaces observed; scan on `wlan1` successful |
-| <strong>Remaining validation</strong> | Full concurrent VIF behaviour, monitor mode and packet injection |
+## What this fork changes
 
+Relative to the Realtek vendor source `v1.15.0.1-2`:
 
-## Project collaboration
+- **Kernel 6.17+ compatibility** — twelve compile-time fixes for API
+  removals and signature changes (WEXT removal, `netif_rx` rename,
+  `proc_ops`, `ndo_get_stats64`, `timer_setup`, SKB header API, DMA
+  API, USB pipe macros, `access_ok` arity, implicit fallthrough,
+  `class_create` signature, cfg80211 channel-switch + MLO `radio_idx`).
+- **Kernel 7.1+ compatibility** — the cfg80211 `wireless_dev` refactor
+  across nine `cfg80211_ops` callbacks plus `cfg80211_new_sta`/
+  `cfg80211_del_sta` (`os_dep/linux/ioctl_cfg80211.c`), and the pppoe
+  tag-pointer rework behind `CONFIG_RTW_BR_EXT` (`core/rtw_br_ext.c`).
+  Version-gated on `LINUX_VERSION_CODE >= 7.1.0`; verified against
+  Linux 7.1.5.
+- **Kernel 7.2 compatibility** — three removals/signature changes, two
+  of them detected by probing the kernel instead of its version number,
+  because `LINUX_VERSION_CODE` is not a reliable signal for cfg80211
+  changes that distros backport (the lesson of
+  [#58](https://github.com/WimLee115/rtl8852au-build/issues/58)):
+  `remain_on_channel` gained a trailing `const u8 *rx_addr`, resolved
+  with a `__builtin_types_compatible_p()` probe on the kernel's own
+  `struct cfg80211_ops`; `WIPHY_FLAG_SUPPORTS_5_10_MHZ` was dropped from
+  `enum wiphy_flags`, and since an enumerator is invisible to the
+  preprocessor the top-level `Makefile` greps the real `cfg80211.h` for
+  its definition; and `strncpy()` was removed from the kernel, emulated
+  with compiler builtins (`include/osdep_service_linux.h`,
+  `phl/pltfm_ops_linux.h`). Verified against Linux 7.2.15.
+- **UBSAN array-out-of-bounds** fix on every WPA/WPA2 key operation
+  (`include/ieee80211.h`).
+- **Monitor-mode NULL-deref, SKB use-after-free, race + double-free**
+  in `core/rtw_recv.c`.
+- **netdev_close race + rmmod-while-associated panic** —
+  `netdev_close()` now takes `hw_init_mutex` symmetrically with
+  `netdev_open()` and skips the disassoc cmd path when the device is
+  surprise-removed (`os_dep/linux/os_intfs.c`).
+- **Stale connect-message crash on a freed `phl_role`** —
+  `_connect_msg_hdlr()` dereferenced the role before checking it was
+  still there; it now bails out to the existing disconnect-cleanup
+  path instead (`core/rtw_mlme.c`).
+- **Ethtool reports a real link speed** instead of `Speed: unknown`.
+- **USB IDs added** for adapters confirmed to use the RTL8852AU
+  chipset (TP-Link TX20U Plus, TX35U Plus).
 
-Maintained by **FrankGenius1**, with AI-assisted research, troubleshooting and documentation support from **ChatGPT (OpenAI)**, under the personal collaboration name **Genius**, assigned by the project owner.
+Each change is a separate commit; the post-baseline ones are also
+exported as standalone `git format-patch` files in
+[`patches/`](patches/). See [CHANGELOG.md](CHANGELOG.md) for the full
+history.
 
-This wording describes the project's collaboration workflow; it does not imply that OpenAI owns, sponsors or officially endorses this repository.
-
-## Project visual overview
-
-![Project overview illustration](assets/images/a_polished_high_contrast_cyber_tech_themed_colla.png)
-
-## Hardware and test environment
-
-| Item | Recorded configuration |
-|---|---|
-| Wi-Fi adapter | TP-Link Archer TX20U Plus New / AX1800 |
-| USB vendor:product ID | `2357:013f` |
-| Chipset / driver family | Realtek RTL8852AU / `8852au` |
-| Operating system | Kali Linux Rolling 2026.3 |
-| Kernel used for the latest recorded tests | `7.2.15+kali-amd64` |
-| Architecture | `x86_64` |
-| Virtualization | Oracle VirtualBox |
-
-The adapter is a USB device. Results may depend on the exact adapter revision, kernel headers, driver source revision, build configuration and VirtualBox USB passthrough.
-
-## Current recorded driver state
-
-The latest recorded installation placed the module at:
-
-```
-/lib/modules/7.2.15+kali-amd64/extra/8852au.ko
-```
-
-The installed module reported this version string:
-
-```
-v1.15.0.1-0-g487ee886.20210714
-```
-
-The source tree used for the latest recorded build preparation was `rtl8852au-1.18.0`. The source-tree version and installed module version are recorded separately and should not be assumed to be identical.
-
-The tested build configuration included:
-
-- RTL8852A enabled
-- USB host interface enabled
-- Concurrent mode disabled in the recorded Makefile configuration
-- Wi-Fi monitor support enabled
-- Wi-Fi 6 support enabled
-- Linux 7.2 compatibility adjustments in the Makefile/source preparation
-
-## Interface and feature testing
-
-![Illustrative VIF two-interface diagram](assets/images/a_polished_tech_themed_collage_poster_in_dark_blue.png)
-
-The following observations have been recorded during the project:
-
-- After loading the driver with the USB adapter attached, two wireless interfaces, `wlan0` and `wlan1`, were detected.
-- Both interfaces were reported in managed mode in the recorded test.
-- A wireless scan on `wlan1` returned scan results.
-
-**Important:** Seeing two interface names is not, by itself, proof that all simultaneous VIF combinations work correctly. Full concurrent operation, monitor-mode behaviour and packet injection must be documented against their own test results, including the exact driver build and configuration used.
-
-### Feature validation status
-
-| Feature | Recorded status |
-|---|---|
-| Driver module present for kernel 7.2.15 | Confirmed in the recorded installation |
-| USB ID alias for `2357:013f` | Present in the recorded module |
-| Two wireless interfaces detected | Observed |
-| Scan on `wlan1` | Successful in a recorded test |
-| Full simultaneous VIF/concurrent operation | Requires final, configuration-specific validation |
-| Monitor mode | Requires documented practical validation |
-| Packet injection | Requires documented practical validation |
-
-This table will be updated as further tests are completed. No feature is described as fully supported solely because a driver option is enabled or an interface appears.
-
-## Build and installation
-
-The project documents the driver preparation and installation workflow, along with the recorded environment and verification checks. The exact source revision and configuration matter when reproducing results.
-
-![Illustrative build and installation graphic](assets/images/a_polished_high_contrast_cyber_tech_themed_colla.png)
-
-## Linux 7.2 compatibility
-
-Compatibility work was recorded for the Linux 7.2 kernel series. The notes distinguish source-preparation adjustments from confirmed runtime feature support.
-
-![Illustrative Linux 7.2 compatibility graphic](assets/images/a_polished_tech_themed_collage_poster_in_dark_blue.png)
-
-## Project goals
-
-1. Maintain a reproducible driver build for the target Kali Linux kernel.
-2. Verify correct binding of the TP-Link USB adapter to the RTL8852AU driver.
-3. Investigate and validate two-interface VIF/concurrent operation.
-4. Test monitor mode separately from managed mode.
-5. Test packet injection separately and record the method and result.
-6. Preserve build logs, configuration details and known limitations.
-7. Publish clear, reproducible technical documentation.
-
-## Reproducibility and safety notes
-
-- Record `uname -r`, adapter USB ID, driver source revision and build configuration with every test.
-- Keep the original source and build logs before changing driver configuration.
-- Change one variable at a time and verify the result before proceeding.
-- Wireless testing must be performed only on networks and devices that the tester owns or has explicit permission to assess.
-- Do not assume that results from one kernel or adapter revision apply to another.
-
-## Build and installation guide
-
-> **Scope:** The following is a general reproducible workflow for the prepared RTL8852AU source tree. It is not presented as a verbatim command log from the original build. Review the source tree's own instructions before running installation commands. The recorded source tree was `rtl8852au-1.18.0`; the recorded installed module version was separately identified as `v1.15.0.1-0-g487ee886.20210714`.
-
-### 1. Confirm the kernel
+## Install
 
 ```bash
-uname -r
-uname -m
+sudo apt install -y build-essential dkms linux-headers-$(uname -r) git
+git clone https://github.com/WimLee115/rtl8852au-build.git
+cd rtl8852au-build
+make -j"$(nproc)"
+sudo make install
+sudo modprobe 8852au
 ```
 
-The recorded target environment was Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64`, architecture `x86_64`.
-
-### 2. Install build prerequisites
-
-Refresh package metadata and install the compiler/build tools and matching kernel headers:
+Verify:
 
 ```bash
-sudo apt update
-sudo apt install build-essential linux-headers-$(uname -r)
+lsmod   | grep 8852au
+ip link | grep wlan
+dmesg   | grep -iE "8852|rtw"
 ```
 
-### 3. Prepare the source tree
+If the adapter is plugged in but no `wlan*` interface appears, unplug
+and replug after `modprobe` so the USB subsystem rebinds.
 
-Extract the project source archive and enter the driver source directory. In the recorded preparation, the source directory was:
+## DKMS install
 
-```
-rtl8852au-1.18.0
-```
-
-Use the source tree's README and Makefile to review configuration options before building.
-
-### 4. Review configuration and build
-
-The recorded configuration included RTL8852A and USB support, monitor-support and Wi-Fi 6 options, with concurrent mode disabled. Linux 7.2 compatibility adjustments were also recorded.
-
-Build instructions can vary by source revision. Follow the build target documented in the source tree; do not assume commands from a different RTL8852AU fork or revision are interchangeable.
-
-### 5. Install and refresh module information
-
-Use the installation procedure documented by the exact source revision. If the module is installed manually, ensure it is placed for the running kernel and refresh module dependency information as appropriate. Installation details should be recorded alongside the build.
-
-### 6. Verify the installed driver
-
-After installation, record and check the results:
+DKMS rebuilds the module automatically when the kernel is upgraded.
 
 ```bash
-uname -r
-lsmod | grep 8852au
-modinfo 8852au
+sudo apt install -y build-essential dkms linux-headers-$(uname -r) git
+git clone https://github.com/WimLee115/rtl8852au-build.git
+cd rtl8852au-build
+sudo ./dkms-install.sh
 ```
 
-With the USB adapter attached, also verify device recognition and interface detection. The project's recorded installation used the module path:
+`dkms-install.sh` reads `PACKAGE_NAME` and `PACKAGE_VERSION` from
+`dkms.conf`, copies the source to `/usr/src`, registers, builds and
+installs the module via DKMS, and finally `modprobe`s it.
 
+Uninstall:
+
+```bash
+sudo ./dkms-remove.sh
 ```
-/lib/modules/7.2.15+kali-amd64/extra/8852au.ko
+
+## Supported devices
+
+USB adapters based on the **RTL8852AU** or **RTL8832AU** chipset. The
+table below is generated from `os_dep/linux/usb_intf.c`.
+
+| USB ID       | Device                         | Chipset    | Status                |
+|--------------|--------------------------------|------------|-----------------------|
+| `0bda:8832`  | Realtek reference board        | RTL8832AU  | **Tested** (reported) |
+| `0bda:885a`  | Realtek reference board        | RTL8852AU  | Recognised            |
+| `0bda:885c`  | Realtek reference board        | RTL8852AU  | Recognised            |
+| `0b05:1997`  | ASUS USB-AX56 (variant)        | RTL8852AU  | Recognised            |
+| `0b05:1a62`  | ASUS USB-AX56 (no cradle)      | RTL8832AU  | Recognised            |
+| `0411:0312`  | Buffalo WI-U3-1200AX2(/N)      | RTL8852AU  | Recognised            |
+| `2001:0141`  | D-Link DWA-X1850               | RTL8852AU  | Recognised            |
+| `2001:3321`  | D-Link DWA-X1850 (variant)     | RTL8852AU  | Recognised            |
+| `2001:332c`  | D-Link DWA-1850                | RTL8832AU  | Recognised            |
+| `35bc:0100`  | TP-Link AX1800 (generic)       | RTL8852AU  | Recognised            |
+| `2357:012e`  | TP-Link Archer TX20U           | RTL8852AU  | Recognised            |
+| `2357:013f`  | TP-Link Archer TX20U Plus      | RTL8852AU  | **Tested**            |
+| `2357:0140`  | TP-Link AX1800 (variant)       | RTL8852AU  | Recognised            |
+| `2357:0141`  | TP-Link AX1800 (variant)       | RTL8852AU  | Recognised            |
+| `3625:010d`  | TP-Link Archer TX30U Plus      | RTL8852AU  | **Tested** (reported) |
+| `3625:010f`  | TP-Link Archer TX35U Plus      | RTL8852AU  | **Tested** (reported) |
+| `056e:4020`  | Elecom WDC-X1201DU3            | RTL8852AU  | Recognised            |
+
+**Tested** means bind, association and traffic have been verified on
+that specific device. A *(reported)* suffix marks a device verified by
+the person who filed the hardware request rather than by the maintainer
+— for `0bda:8832` that evidence is the full test-suite run posted in
+[#43](https://github.com/WimLee115/rtl8852au-build/issues/43), and for
+`3625:010f` it's the AP-mode and station-mode association reported in
+[#52](https://github.com/WimLee115/rtl8852au-build/issues/52) — station
+mode was the last open item there, and cleared up on its own once the
+reporter had a real AP instead of a phone hotspot and reset the
+NetworkManager connection profile, no driver change involved.
+**Recognised** means the USB ID is in the driver and the chipset
+matches, but a full end-to-end check is pending.
+
+To request a new ID, open a [hardware support
+request](https://github.com/WimLee115/rtl8852au-build/issues/new?template=hardware_support.yml)
+with `lsusb -v` output that proves the device uses an RTL8852AU /
+RTL8832AU chipset.
+
+## Patch set
+
+The baseline commit (`2be21aa`) integrates the twelve kernel
+compatibility patches that the vendor source needs to compile on Linux
+6.17+:
+
+| #  | Patch                          | Files                                                    | Note                                       |
+|----|--------------------------------|----------------------------------------------------------|--------------------------------------------|
+| 01 | `cfg80211-wext-removal`        | `os_dep/linux/ioctl_cfg80211.c`                          | cfg80211 dropped the WEXT bridge           |
+| 02 | `netif-rx-timestamp`           | `os_dep/linux/recv_linux.c`                              | `netif_rx` → `netif_rx_any_context`        |
+| 03 | `proc-ops-compat`              | `os_dep/linux/rtw_proc.c`                                | `proc_ops` instead of `file_operations`    |
+| 04 | `ndo-get-stats-removal`        | `os_dep/linux/os_intfs.c`                                | `ndo_get_stats` → `ndo_get_stats64`        |
+| 05 | `timer-setup-macro`            | `core/rtw_mlme_ext.c`, `core/rtw_tdls.c`                 | `timer_setup()`                            |
+| 06 | `skb-header-api`               | `core/rtw_recv.c`, `os_dep/linux/recv_linux.c`           | SKB header accessor changes                |
+| 07 | `pci-alloc-consistent`         | `hal/pci/pci_ops.c`                                      | DMA API replaces `pci_alloc_consistent`    |
+| 08 | `usb-pipe-macros`              | `hal/usb/usb_ops.c`                                      | Stricter USB pipe type-checking            |
+| 09 | `access-ok-args`               | `os_dep/linux/ioctl_linux.c`                             | 2-argument `access_ok()`                   |
+| 10 | `implicit-fallthrough`         | multiple `core/`, `hal/`                                 | `fallthrough;` annotations                 |
+| 11 | `class-create-api`             | `os_dep/linux/os_intfs.c`                                | `class_create()` lost the `owner` argument |
+| 12 | `cfg80211-ch-switch`           | `os_dep/linux/ioctl_cfg80211.c`                          | `cfg80211_ch_switch_notify` new signature  |
+
+Post-baseline fixes (bugfixes, hardware additions, build fixes for
+intermediate kernels) live in [`patches/`](patches/) as standalone
+`git format-patch` files; they are also already part of the current
+tree. See [`patches/README.md`](patches/README.md) for the index.
+
+## Web dashboard
+
+A small Flask app that exposes the driver's runtime state and a few
+controls (scan, connect, MTU, txpower, module reload). The dashboard
+binds to `127.0.0.1` by default and protects every endpoint with HTTP
+Basic Auth — the password is a per-host token generated on first run
+and stored as mode `0600` in `~/.config/rtl8852au/dashboard.token`.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install --require-hashes -r dashboard/requirements.txt
+sudo ./.venv/bin/python3 dashboard/app.py
+# Open the printed URL; username is ignored, password = the printed token.
 ```
 
-### 7. Record test results
+A venv is required on Debian/Kali: the system Python is
+externally-managed (PEP 668) and refuses a bare `pip install`.
 
-Record the kernel, source revision, configuration, module version and actual results for interface detection, scanning and each separately tested feature. Two interface names alone do not establish full concurrent operation.
+Pass `--host 0.0.0.0` to expose the dashboard to the LAN. The auth
+token is then the only thing standing between the network and
+root-level operations on this host — keep it private.
 
-## Documentation
+A walkthrough of every tab, every control and a handful of common
+scenarios is in [`docs/dashboard.md`](docs/dashboard.md).
 
-- [Final Technical Report](FINAL-TECHNICAL-REPORT.md) — consolidated technical record, environment, driver configuration, interface observations, validation status and limitations.
-- [Linux 7.2 Compatibility Notes](LINUX-7.2-COMPATIBILITY.md) — summary of recorded source-preparation compatibility adjustments and verification limits.
-- [Image asset guide](assets/images/README.md) — planned graphics and image usage notes.
+## Test suite
 
-Additional chapters, test logs and build instructions will be added as they are reviewed and verified.
+`tests/test_driver.py` is a Python `unittest` suite that exercises the
+driver against the running kernel and a connected adapter. A JSON
+report is written to `tests/test_report.json` after each run.
+
+```bash
+sudo ./tests/run_tests.sh                # safe, non-destructive
+     ./tests/run_tests.sh --offline      # parsing only — no adapter, no root
+sudo ./tests/run_tests.sh --module       # module + binding (read-only)
+sudo ./tests/run_tests.sh --interface    # ifup/ifdown + cfg80211 queries
+sudo ./tests/run_tests.sh --scan         # iw scan trigger + dump
+sudo ./tests/run_tests.sh --usb          # USB endpoint + speed
+sudo ./tests/run_tests.sh --dmesg        # kernel log scan for errors
+```
+
+The suite locates the module itself: an in-tree build in the repo root
+takes precedence, otherwise it falls back to whatever `modprobe` would
+load, so a DKMS install is tested as installed.
+
+The destructive classes (`TestModuleReload`, `TestStability`) tear
+down the module and rapidly cycle the interface. They are opt-in and
+the runner refuses to start them while `NetworkManager`,
+`wpa_supplicant`, or an active association is present:
+
+```bash
+sudo systemctl stop NetworkManager wpa_supplicant
+sudo ip link set wlan0 down
+sudo ./tests/run_tests.sh --reload       # rmmod + insmod cycle
+sudo ./tests/run_tests.sh --stability    # rapid ifup/ifdown + scans
+sudo ./tests/run_tests.sh --all          # everything, including destructive
+```
+
+| Test class           | Verifies                                                              |
+|----------------------|-----------------------------------------------------------------------|
+| `TestModuleBasics`   | `.ko` exists, `modinfo` matches vermagic, driver registered in sysfs  |
+| `TestDeviceBinding`  | USB device bound, `wlan*` created, valid MAC + MTU                    |
+| `TestInterfaceUp`    | Interface up/down cycles cleanly, IFF_UP set                          |
+| `TestWiFiScan`       | `iw scan trigger` returns BSS; 2.4 GHz + 5 GHz bands advertised       |
+| `TestCfg80211`       | `iw dev info`, phy info, managed-mode supported, station dump         |
+| `TestProcFS`         | `/proc/net/rtw_*` entries exist (skipped if `CONFIG_PROC_DEBUG=n`)    |
+| `TestUSBEndpoints`   | USB speed ≥ 480 Mbps, at least two endpoints present                  |
+| `TestDmesgClean`     | No `error`/`bug`/`oops`/`panic` in dmesg for this driver              |
+| `TestModuleReload`   | *(destructive)* `rmmod` + `insmod`; interface comes back              |
+| `TestStability`      | *(destructive)* 10× ifup/ifdown with 1.5 s spacing + 5× scan triggers |
+
+## Compatibility
+
+| Distribution               | Kernel             | Arch    | Verified by         |
+|----------------------------|--------------------|---------|---------------------|
+| Kali Linux Rolling 2026.1  | 6.19.14+kali-amd64 | x86_64  | Maintainer hardware |
+| Kali Linux Rolling         | 7.0.12+kali-amd64  | x86_64  | Maintainer build    |
+| Kali Linux Rolling         | 7.1.5+kali-amd64   | x86_64  | Maintainer build (DKMS install) |
+| Kali Linux Rolling         | 7.2.15+kali-amd64  | x86_64  | Maintainer build (DKMS install) |
+| Ubuntu 22.04 LTS           | distro default     | x86_64  | CI build matrix     |
+| Ubuntu 24.04 LTS           | distro default     | x86_64  | CI build matrix     |
+
+Other kernels in the 6.1 LTS → 7.2 range are expected to compile
+because every patch is either gated on the relevant
+`LINUX_VERSION_CODE` or probed from the kernel's own headers, but they
+are not verified by the maintainer.
+
+CI also builds against the newest kernel.org **longterm** and **stable**
+releases, resolved at run time, on every push *and* weekly on a schedule —
+so a new LTS that breaks the build surfaces the week it lands rather than
+whenever the next commit happens to arrive. Longterm is a hard gate;
+newest-stable is an informational early warning rather than a gate, so a
+kernel released after the last port lands reports loudly without turning
+the branch red.
+
+## Troubleshooting
+
+<details>
+<summary><strong>Build fails with "implicit declaration of function 'wireless_send_event'"</strong></summary>
+
+The patch that removes the WEXT references didn't take. Make sure
+you're building from this repository, not a vanilla
+[`lwfinger/rtl8852au`](https://github.com/lwfinger/rtl8852au)
+checkout, and run a clean build:
+
+```bash
+make clean
+make -j"$(nproc)"
+```
+</details>
+
+<details>
+<summary><strong><code>modprobe 8852au</code> reports "module not found"</strong></summary>
+
+```bash
+sudo depmod -a
+sudo modprobe 8852au
+find /lib/modules/"$(uname -r)" -name '8852au.ko*'
+```
+</details>
+
+<details>
+<summary><strong>Adapter is plugged in but no <code>wlanX</code> appears</strong></summary>
+
+```bash
+lsusb | grep -iE "realtek|tp-link|d-link|asus"
+dmesg | tail -30
+sudo modprobe -r 8852au && sudo modprobe 8852au
+```
+
+If the adapter shows up under `lsusb` but no interface is created,
+the USB ID is probably not in the driver's table. Open a hardware
+support request with `lsusb -v -d VVVV:PPPP` output.
+</details>
+
+<details>
+<summary><strong>Monitor mode: <code>iw dev wlanX set type monitor</code> fails</strong></summary>
+
+```bash
+sudo ip link set wlan1 down
+sudo iw dev wlan1 set type monitor
+sudo ip link set wlan1 up
+```
+
+If `NetworkManager` interferes, either stop it or mark the interface
+unmanaged in `/etc/NetworkManager/NetworkManager.conf`:
+
+```ini
+[keyfile]
+unmanaged-devices=interface-name:wlan1
+```
+</details>
+
+<details>
+<summary><strong>USB 3.0 adapter only reaches ~100 Mbps</strong></summary>
+
+```bash
+lsusb -t | grep 8852         # should report "5000M"; "480M" = fell back to USB 2.0
+```
+
+If the link rate is right but throughput is low, disable aggressive
+power management:
+
+```bash
+echo 'options 8852au rtw_power_mgnt=0' | sudo tee /etc/modprobe.d/8852au.conf
+sudo modprobe -r 8852au && sudo modprobe 8852au
+```
+</details>
+
+<details>
+<summary><strong>Secure Boot: "module verification failed: signature and/or required key missing"</strong></summary>
+
+Sign the freshly-built module with your Machine Owner Key (MOK):
+
+```bash
+sudo /usr/src/linux-headers-"$(uname -r)"/scripts/sign-file \
+    sha256 \
+    /var/lib/shim-signed/mok/MOK.priv \
+    /var/lib/shim-signed/mok/MOK.der \
+    /lib/modules/"$(uname -r)"/updates/dkms/8852au.ko
+```
+
+If you don't have a MOK yet, enrol one with `mokutil --import`, reboot
+and complete the prompt, then re-sign.
+</details>
+
+## Security
+
+- Vulnerability reports go to the maintainer via the address in
+  [`SECURITY.md`](SECURITY.md), not via public issues.
+- The repository has [private vulnerability
+  reporting](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository)
+  enabled.
+- Firmware blobs are tracked in [`CHECKSUMS.sha256`](CHECKSUMS.sha256)
+  and verified by CI on every build.
+- The dashboard binds to loopback by default and requires HTTP Basic
+  Auth on every endpoint.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for scope, bug-report and
+hardware-addition guidelines, and the vendor-style requirement for
+driver-source patches. In short:
+
+- One logical change per commit; vendor-style for `core/`, `hal/`,
+  `os_dep/` (tabs, K&R braces, no large reformats).
+- Python (`dashboard/`, `tests/`) passes `ruff check` with
+  the config in [`ruff.toml`](ruff.toml).
+- Shell passes `shellcheck`.
+- CI must be green before merge; branch protection on `main` enforces
+  this.
+
+## Credits
+
+- **Realtek Semiconductor Corp.** — original vendor driver
+  (`v1.15.0.1-2`).
+- **[lwfinger](https://github.com/lwfinger)** — long-running community
+  Linux packaging.
+- **[morrownr](https://github.com/morrownr)** — USB WiFi adapter
+  documentation, USB-ID references, maintenance patterns.
+- **[Joan Sala (`jsiwrk`)](https://github.com/jsiwrk)** — TP-Link
+  Archer TX35U Plus USB ID and the kernel 6.8 build fix (PR #3).
+- **[74Thirsty (`gadgetsaavy`)](https://github.com/74Thirsty)** — D-Link
+  DWA-1850 USB ID `2001:332c` and Parrot OS 6/7 testing (PR #14).
+- **[Omelug](https://github.com/Omelug)** — hardware report for
+  `0bda:8832` that surfaced the DKMS module-path and USB-hub binding
+  bugs in the test suite (issue #43).
+- **[PierreGrillet](https://github.com/PierreGrillet)** — crash reports
+  that surfaced the connect NULL-deref and beacon-pool atomic-free bugs
+  (issue #52).
+- **[WimLee115](https://github.com/WimLee115)** — fork maintenance,
+  kernel-compatibility patches, test suite, dashboard.
+
+See [`CONTRIBUTORS.md`](CONTRIBUTORS.md) ([Nederlands](CONTRIBUTORS.nl.md))
+for the full list of contributors and acknowledgements.
 
 ## Disclaimer
 
-This is an independent community/owner-maintained technical project. TP-Link and Realtek names are used only to identify the hardware and chipset. This repository is not affiliated with or endorsed by TP-Link, Realtek, Kali Linux or OpenAI.
+This is an **independent community fork**. It is not affiliated with,
+endorsed by, or sponsored by **Realtek Semiconductor Corp.**, **TP-Link
+Technologies**, **ASUSTeK Computer Inc.**, **D-Link Corporation**,
+**Buffalo Inc.**, **Elecom Co., Ltd.**, or any other hardware vendor
+named in this repository. Product names and USB IDs are listed for
+identification purposes only.
+
+The firmware blob in
+[`phl/hal_g6/mac/fw_ax/rtl8852a/hal8852a_fw.c.xz`](phl/hal_g6/mac/fw_ax/rtl8852a/hal8852a_fw.c.xz)
+is © Realtek Semiconductor Corp. and is redistributed **unchanged**
+from the Realtek `v1.15.0.1-2` vendor source bundle. Its SHA-256 is
+recorded in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and verified by CI
+on every build.
+
+As with any out-of-tree kernel module, **the software is provided "AS
+IS" without warranty of any kind**, as stated in the
+[GPL-2.0 licence](LICENSE) under which it is distributed.
+
+## License
+
+GNU General Public License v2.0 — see [`LICENSE`](LICENSE). The
+driver originates from Realtek's GPL-licensed source; every change in
+this repository is released under the same licence.
+
+```
+SPDX-License-Identifier: GPL-2.0
+```
