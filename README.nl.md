@@ -1,3 +1,7 @@
+> **Projectspecifiek testresultaat:** Deze repository documenteert ook afzonderlijke tests met een TP-Link Archer TX20U Plus New (USB-ID `2357:013f`) op Kali Linux 2026.3 / kernel `7.2.15+kali-amd64`. Er zijn twee interfacenamen (`wlan0`, `wlan1`) waargenomen en een scan op `wlan1` is geslaagd. Dit bewijst niet dat alle gelijktijdige VIF-modi, betrouwbare monitor-mode of packet injection werken. De hieronder beschreven broncodegeschiedenis en kernelpatches omvatten werk uit het oorspronkelijke project [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build); de oorspronkelijke auteurs moeten correct vermeld blijven. Zie [projectscope en herkomst](PROJECT-SCOPE.md) en [projectstatus](PROJECT-STATUS.md).
+
+---
+
 # rtl8852au-build
 
 [English](README.md) | **Nederlands**
