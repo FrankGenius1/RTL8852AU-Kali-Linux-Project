@@ -1,20 +1,14 @@
-> **Projectspecifiek testresultaat:** Deze repository documenteert ook afzonderlijke tests met een TP-Link Archer TX20U Plus New (USB-ID `2357:013f`) op Kali Linux 2026.3 / kernel `7.2.15+kali-amd64`. Er zijn twee interfacenamen (`wlan0`, `wlan1`) waargenomen en een scan op `wlan1` is geslaagd. Dit bewijst niet dat alle gelijktijdige VIF-modi, betrouwbare monitor-mode of packet injection werken. De hieronder beschreven broncodegeschiedenis en kernelpatches omvatten werk uit het oorspronkelijke project [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build); de oorspronkelijke auteurs moeten correct vermeld blijven. Zie [projectscope en herkomst](PROJECT-SCOPE.md) en [projectstatus](PROJECT-STATUS.md).
-
----
-
-# rtl8852au-build
+# RTL8852AU Kali Linux Project
 
 [English](README.md) | **Nederlands**
 
-[![CI](https://github.com/WimLee115/rtl8852au-build/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/WimLee115/rtl8852au-build/actions/workflows/ci.yml)
-[![Nieuwste release](https://img.shields.io/github/v/release/WimLee115/rtl8852au-build?sort=semver&label=release&color=0a7ea4)](https://github.com/WimLee115/rtl8852au-build/releases/latest)
-[![Kernel](https://img.shields.io/badge/kernel-6.1%20%E2%80%93%207.2-informational.svg)](#compatibiliteit)
-[![Licentie: GPL-2.0](https://img.shields.io/badge/licentie-GPL--2.0-blue.svg)](LICENSE)
-[![DKMS](https://img.shields.io/badge/DKMS-ondersteund-brightgreen.svg)](#dkms-installatie)
-[![WiFi 6](https://img.shields.io/badge/WiFi%206-AX1800-0a7ea4.svg)](#ondersteunde-apparaten)
-[![Sterren](https://img.shields.io/github/stars/WimLee115/rtl8852au-build?style=flat&color=f5b953)](https://github.com/WimLee115/rtl8852au-build/stargazers)
+**Onafhankelijk hardwareonderzoek en technische documentatie**
 
-**📡 Website & documentatie: <https://wimlee115.github.io/rtl8852au-build/>**
+Deze repository documenteert de RTL8852AU USB-Wi-Fi-driverbroncode, de herkomst daarvan en projectspecifieke tests met de TP-Link Archer TX20U Plus New op Kali Linux. De beschreven driverbroncode en compatibiliteitswijzigingen bevatten bijdragen uit het oorspronkelijke project [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build); deze repository claimt niet het auteurschap van dat upstream-werk.
+
+[Projectscope en herkomst](PROJECT-SCOPE.md) · [Projectstatus](PROJECT-STATUS.md) · [Observaties van twee interfaces](DUAL-INTERFACE-OBSERVATIONS.md)
+
+---
 
 Out-of-tree Linux-driver voor USB-WiFi-adapters gebaseerd op de Realtek
 **RTL8852AU**- en **RTL8832AU**-chipsets (WiFi 6, AX1800). De upstream
