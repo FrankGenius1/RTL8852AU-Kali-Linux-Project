@@ -1,0 +1,161 @@
+# Final Technical Report
+
+## RTL8852AU Driver Investigation on Kali Linux
+
+**Project repository:** [RTL8852AU-Kali-Linux-Project](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project)  
+**Project owner:** FrankGenius1  
+**Technical research, troubleshooting and documentation collaboration:** ChatGPT (OpenAI), under the personal collaboration name **Genius**, assigned by the project owner.  
+**Report status:** Consolidated record of the project observations available at the time of writing. This is not a claim that every feature has passed a final repeatable test.
+
+---
+
+## 1. Project objective
+
+The project investigates the installation, compatibility and practical capabilities of the TP-Link Archer TX20U Plus New (AX1800) USB Wi-Fi adapter, based on the Realtek RTL8852AU chipset, on Kali Linux.
+
+The central goals were to:
+
+- Build and load an RTL8852AU driver against a specific Kali Linux kernel.
+- Verify USB-device recognition and driver-module installation.
+- Investigate the appearance and use of multiple wireless interfaces (VIF).
+- Examine monitor-mode capability and packet-injection testing as separate features.
+- Keep the work reproducible and document results and limitations.
+
+## 2. Test environment
+
+| Component | Recorded value |
+|---|---|
+| Distribution | Kali Linux Rolling 2026.3 |
+| Kernel | `7.2.15+kali-amd64` |
+| Architecture | `x86_64` |
+| Virtualization | Oracle VirtualBox |
+| USB adapter | TP-Link Archer TX20U Plus New / AX1800 |
+| USB ID | `2357:013f` |
+| Chipset | Realtek RTL8852AU |
+| Driver/module | `8852au` |
+
+These results refer to this recorded environment. They should not be assumed to apply to other kernels, adapter revisions or build configurations without testing.
+
+## 3. Driver source and installation record
+
+The recorded source preparation used a source tree named `rtl8852au-1.18.0`.
+
+The installed kernel module was recorded at:
+
+```
+/lib/modules/7.2.15+kali-amd64/extra/8852au.ko
+```
+
+The module reported the version string:
+
+```
+v1.15.0.1-0-g487ee886.20210714
+```
+
+The source-tree designation and the installed module version string are different records; they are not presented as interchangeable version identifiers.
+
+The recorded source/build preparation included Linux 7.2 compatibility adjustments.
+
+## 4. Recorded build configuration
+
+The relevant recorded Makefile settings included:
+
+- `CONFIG_RTL8852A=y`
+- `CONFIG_USB_HCI=y`
+- `CONFIG_CONCURRENT_MODE=n`
+- `CONFIG_WIFI_MONITOR=y`
+- `CONFIG_WIFI_6=y`
+
+Other interface types such as PCI, SDIO and GSPI were disabled in the recorded configuration.
+
+**Configuration caveat:** The concurrent-mode setting was disabled in this recorded build configuration. The presence of multiple interface names during driver operation should not be interpreted as proof that every simultaneous VIF configuration or concurrent use case has been validated with this exact build.
+
+## 5. USB recognition and module loading
+
+The module was installed under the recorded kernel's extra-module directory. The recorded module aliases included the adapter's USB ID, `2357:p013f` (USB vendor/product ID: `2357:013f`).
+
+The kernel log from the recorded installation showed the driver registering as a USB wireless interface driver. The out-of-tree module and module-verification messages were also noted during loading; these messages are part of the recorded environment and should be considered when assessing module trust and kernel security.
+
+## 6. Wireless interface observations
+
+During the recorded test, after attaching the USB adapter and loading the driver:
+
+- Two wireless interface names, `wlan0` and `wlan1`, were observed.
+- Both interfaces were reported in managed mode in that observation.
+- A scan on `wlan1` returned wireless scan results.
+
+These are concrete interface-detection and scan observations.
+
+### What this does and does not demonstrate
+
+Detecting two interface names demonstrates that two interfaces were exposed in that recorded driver state. A successful scan demonstrates that the observed scanning operation worked.
+
+Those observations alone do not establish all of the following:
+
+- Simultaneous operation of both interfaces under every supported mode combination.
+- Reliable concurrent use over time.
+- Successful monitor-mode operation under a final documented configuration.
+- Successful packet injection under a final documented configuration.
+
+Each feature needs its own practical test record, including the exact configuration and outcome.
+
+## 7. Feature validation overview
+
+| Test or feature | Recorded evidence | Status |
+|---|---|---|
+| Module installation in the recorded kernel | Module path and version were recorded | Confirmed in the recorded installation |
+| USB adapter identification | USB ID `2357:013f` | Recorded |
+| Driver recognition | Driver-registration observation in kernel log | Recorded |
+| Two interface names | `wlan0` and `wlan1` observed | Observed |
+| Managed-mode state | Both interfaces reported managed in the observation | Observed |
+| Wireless scan on `wlan1` | Scan returned results | Successful in the recorded test |
+| Full simultaneous VIF operation | No complete reproducible test record included here | Not yet conclusively documented |
+| Monitor-mode practical test | No complete final test record included here | Not yet conclusively documented |
+| Packet-injection practical test | No complete final test record included here | Not yet conclusively documented |
+
+The statuses above are deliberately conservative. Driver configuration flags, interface detection and practical validation are distinct types of evidence.
+
+## 8. Project development approach
+
+The investigation used a staged approach:
+
+1. Identify the target USB adapter and kernel.
+2. Prepare the driver source and build environment.
+3. Install and load the module.
+4. Observe the wireless interfaces.
+5. Test scanning.
+6. Investigate VIF/concurrent configuration.
+7. Document monitor-mode and packet-injection results separately, when supported by a reproducible test.
+
+This separation makes it easier to distinguish build success, driver recognition, interface exposure and actual feature performance.
+
+## 9. Limitations and reproducibility
+
+Results can vary depending on:
+
+- Kernel version and kernel headers.
+- Driver source revision and local modifications.
+- Compile-time configuration.
+- USB adapter revision and USB passthrough behaviour.
+- VirtualBox configuration and host environment.
+- Wireless regulatory settings and environment.
+
+For future tests, record the kernel version, source revision, configuration, test conditions and outcome. Preserve logs and avoid changing several variables at once.
+
+Wireless tests should be conducted only on equipment and networks owned by the tester or for which explicit authorization has been obtained.
+
+## 10. Conclusion
+
+The project has recorded a driver installation for the RTL8852AU adapter in the Kali Linux 2026.3 environment using kernel `7.2.15+kali-amd64`. The adapter was observed exposing two wireless interfaces, and scanning on `wlan1` was successful in a recorded test.
+
+These observations represent meaningful progress in driver installation and interface investigation. The available record, however, does not establish complete simultaneous VIF operation, monitor-mode operation or packet injection as final, reproducibly validated capabilities for the exact configuration described in this report.
+
+Further configuration-specific tests and documentation are required before those features can be classified as fully validated.
+
+---
+
+## Collaboration acknowledgement
+
+This report was prepared as part of the project owner's technical collaboration with **ChatGPT (OpenAI)**, under the personal collaboration name **Genius**, assigned by the project owner.
+
+The project and its findings are independently maintained by the repository owner. This acknowledgement does not imply official sponsorship, endorsement or ownership by OpenAI, Kali Linux, Realtek or TP-Link.
