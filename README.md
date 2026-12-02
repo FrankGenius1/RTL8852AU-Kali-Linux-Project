@@ -1,5 +1,7 @@
 # RTL8852AU Kali Linux Project
 
+![RTL8852AU concurrent-mode build architecture](assets/images/rtl8852au-dual-interface-build.svg)
+
 **Independent hardware investigation and technical documentation**
 
 This repository records an investigation of the TP-Link Archer TX20U Plus New USB Wi-Fi adapter (Realtek RTL8852AU, USB ID `2357:013f`) on Kali Linux.
