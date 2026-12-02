@@ -9,3 +9,6 @@ Three generated PNG graphics are currently stored in this directory:
 Their filenames suggest promotional or illustrative artwork. They should be visually reviewed before assigning a specific role or placing one in the README.
 
 **Evidence note:** Generated artwork is illustrative only. It is not a photograph of a verified test setup, a driver diagnostic, or proof of feature support. In particular, monitor mode, packet injection and simultaneous VIF operation require separate practical test records.
+
+
+A project-specific architecture diagram is also provided as `rtl8852au-dual-interface-build.svg`. It illustrates the adapter, driver and two logical interface targets under the concurrent-mode build configuration. The diagram explicitly states that simultaneous runtime operation has not yet been validated.
