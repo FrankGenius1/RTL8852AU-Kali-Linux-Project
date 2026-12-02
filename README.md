@@ -4,6 +4,8 @@
 
 **Independent hardware investigation and technical documentation**
 
+> **Installation guide:** Start here: [BUILD-AND-INSTALL.md – complete build and installation instructions](BUILD-AND-INSTALL.md). It covers the recorded Kali/kernel environment, concurrent-mode build command, module installation, reboot, and verification.
+
 This repository records an investigation of the TP-Link Archer TX20U Plus New USB Wi-Fi adapter (Realtek RTL8852AU, USB ID 2357:013f) on Kali Linux.
 
 The driver source and kernel-compatibility work originate in and include contributions from the upstream [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build) project. This repository distinguishes that upstream work from the hardware observations made for this project.
@@ -38,11 +40,11 @@ The source archive passed an integrity test and contains the rtl8852au-1.18.0 so
 
 ## Documentation
 
+- [Build and installation instructions](BUILD-AND-INSTALL.md)
 - [Project scope and source provenance](PROJECT-SCOPE.md)
 - [Project status](PROJECT-STATUS.md)
 - [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md)
 - [Final technical report](FINAL-TECHNICAL-REPORT.md)
-- [Build and installation instructions](BUILD-AND-INSTALL.md)
 - [Linux 7.2 compatibility notes](LINUX-7.2-COMPATIBILITY.md)
 - [Repository contents and archive-verification plan](REPOSITORY-CONTENTS.md)
 
