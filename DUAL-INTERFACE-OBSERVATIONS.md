@@ -1,39 +1,68 @@
 # Dual-interface observations (RTL8852AU)
 
 ## Scope
-This page records observations from the Kali Linux 2026.3 / Linux 7.2.15+kali-amd64 test environment using a TP-Link Archer TX20U Plus New (USB ID 2357:013f, RTL8852AU).
+This page records observations from Kali Linux Rolling 2026.3 / Linux `7.2.15+kali-amd64` using a TP-Link Archer TX20U Plus New (USB ID `2357:013f`, RTL8852AU).
 
-## Recorded observations
+## Earlier hardware observations
 - The driver module was loaded and the adapter was recognized.
-- Two WLAN interfaces, `wlan0` and `wlan1`, were observed in the environment.
+- Two WLAN interfaces, `wlan0` and `wlan1`, were observed.
 - NetworkManager recognized the interfaces.
 - A scan performed on `wlan1` returned scan results.
 
-## Important source-configuration finding
-The inspected repository archive is package version `1.18.0`. Its Makefile sets `CONFIG_CONCURRENT_MODE = n` by default. In `include/drv_conf.h`, `CONFIG_IFACE_NUMBER` is then defined as `1`. In `os_dep/linux/ioctl_cfg80211.c`, the `wiphy->iface_combinations` entries are assigned only when `CONFIG_IFACE_NUMBER >= 2`.
+These observations establish interface enumeration and scanning in that earlier driver state. They do not alone prove simultaneous independent operation.
 
-Consequently, the archive's unchanged default build configuration is a single-interface configuration; it does not establish a concurrent dual-interface build. The earlier observation of `wlan0` and `wlan1` remains valid as an observation from the recorded environment, but the available evidence does not yet identify the exact source/configuration used to produce that loaded module. The previously recorded installed module version string (`v1.15.0.1-0-g487ee886.20210714`) is also distinct from the archive's DKMS package version (`1.18.0`).
+## Concurrent-mode source configuration
 
-A local Makefile dry-run confirmed that passing `CONFIG_CONCURRENT_MODE=y` on the make command line overrides the default `n` and adds `-DCONFIG_CONCURRENT_MODE` to the compiler flags. In `drv_conf.h`, that enables the default `CONFIG_IFACE_NUMBER=2`. The cfg80211 interface-combination table is then compiled in. Its current limits advertise up to two station/P2P-client interfaces and, when AP mode is enabled, an AP/P2P-GO limit controlled by `CONFIG_LIMITED_AP_NUM`; the combination allows only `num_different_channels = 1`. This is a static source/configuration finding, not proof that the hardware successfully runs two interfaces at once.
+The inspected source package is `rtl8852au-1.18.0`. Its Makefile defaults `CONFIG_CONCURRENT_MODE = n`. In `include/drv_conf.h`, that default results in `CONFIG_IFACE_NUMBER = 1`. In `os_dep/linux/ioctl_cfg80211.c`, the `wiphy->iface_combinations` entries are assigned only when `CONFIG_IFACE_NUMBER >= 2`.
 
-**Candidate build command (not yet built or tested on the target Kali VM):**
+For the latest build, the command used was:
 
 ```bash
-make clean
-make -j"$(nproc)" CONFIG_CONCURRENT_MODE=y
+make -j2 CONFIG_CONCURRENT_MODE=y
 ```
 
-The target test must verify the resulting module, `iw list` interface combinations, and actual operation of both interfaces. Do not install this candidate until the build succeeds and the existing working driver has been backed up.
+The actual compiler command records included `-DCONFIG_CONCURRENT_MODE`. The build completed through module linking and BTF generation. This confirms the concurrent-mode compile define was applied to the build. The build emitted non-fatal compiler warnings.
 
-## What these observations do—and do not—establish
-The observations document interface enumeration and a successful scan. They are not, by themselves, proof of simultaneous independent operation in every interface-mode combination, sustained throughput, monitor-mode stability, or packet-injection functionality. Those capabilities require separate reproducible tests and should be reported only when results are recorded.
+With this define enabled, the inspected source sets `CONFIG_IFACE_NUMBER` to 2 and compiles the cfg80211 interface-combination table. The source advertises a maximum of two interfaces and a single different channel; the precise mode limits depend on the combination table and AP-related configuration.
 
-## Environment
-- Distribution: Kali Linux Rolling 2026.3
-- Kernel: 7.2.15+kali-amd64
-- Adapter: TP-Link Archer TX20U Plus New
-- USB ID: 2357:013f
-- Driver module: 8852au
+## Installation and load evidence — 2026-12-02
+
+The resulting `8852au.ko` was copied into:
+
+```
+/lib/modules/7.2.15+kali-amd64/extra/8852au.ko
+```
+
+After `depmod -a` and a system restart:
+- `modinfo -n 8852au` resolved to that module path.
+- `vermagic` matched `7.2.15+kali-amd64`.
+- `lsmod` showed `8852au` loaded.
+
+The module reported embedded version string `v1.15.0.1-0-g487ee886.20210714`. This differs from the source package designation `1.18.0` and is recorded as reported, not interpreted as the package version.
+
+The SHA-256 recorded for the newly built module was:
+
+`71591e4f53d18fd073dccc30b10cca607cd7da0fbc1488c9663d01a2b988438d`
+
+## Current evidence limits
+
+The following are confirmed:
+- The build command explicitly enabled concurrent mode.
+- Compiler records contained `-DCONFIG_CONCURRENT_MODE`.
+- The resulting module was installed at the kernel's extra-module path.
+- The module was found and loaded after reboot.
+
+The following are **not yet confirmed for this newly installed module**:
+- The runtime `iw list` output advertises the expected interface combinations.
+- Two interfaces can be created and operated simultaneously.
+- Sustained concurrent operation, monitor-mode stability, or packet injection.
+
+Therefore, this project records a successful concurrent-mode build and module load, but does not yet claim final practical validation of simultaneous dual-interface operation.
 
 ## Reproducibility
-Please report the adapter model and USB ID, kernel version, driver revision, exact build configuration, interface listing, and the exact test performed. Avoid publishing personal network details or captures containing identifiable information.
+For a concise follow-up verification, record:
+1. `iw list` supported interface modes and valid interface combinations.
+2. The two interface names and their PHY association.
+3. One controlled simultaneous-use result.
+
+Record the adapter model, USB ID, kernel version, source revision, exact build configuration, and test outcome. Avoid publishing personal network details or captures containing identifiable information.
