@@ -58,17 +58,19 @@ The recorded source/build preparation included Linux 7.2 compatibility adjustmen
 
 ## 4. Recorded build configuration
 
-The relevant recorded Makefile settings included:
+The uploaded source archive's Makefile defaults `CONFIG_CONCURRENT_MODE=n`. In the source, that default selects `CONFIG_IFACE_NUMBER=1`; the cfg80211 interface-combination table is compiled only when the interface count is at least two.
 
-- `CONFIG_RTL8852A=y`
-- `CONFIG_USB_HCI=y`
-- `CONFIG_CONCURRENT_MODE=n`
-- `CONFIG_WIFI_MONITOR=y`
-- `CONFIG_WIFI_6=y`
+For the later build on 2026-12-02, the build command explicitly overrode that default:
 
-Other interface types such as PCI, SDIO and GSPI were disabled in the recorded configuration. Inspection of the uploaded archive confirmed that its Makefile also sets `CONFIG_CONCURRENT_MODE=n`; `include/drv_conf.h` consequently defaults `CONFIG_IFACE_NUMBER` to 1, and `ioctl_cfg80211.c` only advertises interface combinations when that count is at least 2.
+```bash
+make -j2 CONFIG_CONCURRENT_MODE=y
+```
 
-**Configuration caveat:** The concurrent-mode setting was disabled in this recorded build configuration. The presence of multiple interface names during driver operation should not be interpreted as proof that every simultaneous VIF configuration or concurrent use case has been validated with this exact build.
+The saved compiler command records contained `-DCONFIG_CONCURRENT_MODE`, confirming that the concurrent-mode define was passed to compilation. The build completed through module linking and BTF generation. Non-fatal compiler warnings were emitted, including missing-prototype and enum-conversion warnings.
+
+With concurrent mode enabled, the inspected source selects `CONFIG_IFACE_NUMBER=2` and includes its cfg80211 interface-combination declaration. The source configuration advertises a maximum of two interfaces and one different channel, subject to the declared mode limits.
+
+This is evidence of the build configuration, not proof of successful simultaneous operation. The practical concurrent VIF behaviour of the newly installed module has not yet been tested after installation.
 
 ## 5. USB recognition and module loading
 
@@ -121,7 +123,11 @@ The repository archive `rtl8852au-source-bundle.zip` was inspected directly. It 
 
 The archive SHA-256 is `86d6196964b97721fdb85fe7259768635b3b80411c42f1368cee6f666eb2c760`. A clean extraction/build has not yet been performed. The relationship between this archive and the exact source tree used for the earlier installed module remains unconfirmed.
 
-The archive's default concurrent-mode setting is disabled. A Makefile dry-run confirmed that passing `CONFIG_CONCURRENT_MODE=y` overrides the default and adds `-DCONFIG_CONCURRENT_MODE`; `drv_conf.h` then defaults `CONFIG_IFACE_NUMBER` to 2. The cfg80211 combination table advertises a maximum of two interfaces and one different channel. This is a static configuration finding only: no target-kernel build or hardware concurrency test has yet been performed. Therefore, the earlier observation of two interface names cannot be used as proof of simultaneous dual-interface operation. A separate, explicitly configured and reproducible test is required.
+The archive's default concurrent-mode setting is disabled. For the 2026-12-02 build, `make -j2 CONFIG_CONCURRENT_MODE=y` overrode that default; the actual compiler command records included `-DCONFIG_CONCURRENT_MODE`. The build completed through module linking and BTF generation. The resulting module was copied to `/lib/modules/7.2.15+kali-amd64/extra/8852au.ko`; after `depmod -a` and a restart, `modinfo` resolved to that path, its `vermagic` matched the running kernel, and `lsmod` showed `8852au` loaded.
+
+The SHA-256 recorded for the newly built module is `71591e4f53d18fd073dccc30b10cca607cd7da0fbc1488c9663d01a2b988438d`. Its embedded version string is `v1.15.0.1-0-g487ee886.20210714`; this is distinct from the source package designation `1.18.0`.
+
+These records confirm the concurrent-mode build configuration and successful module installation/load. They do not establish practical simultaneous VIF operation. The exact relationship between the uploaded source archive and the local build tree has not been independently proven byte-for-byte, and the newly installed module has not yet undergone a post-install `iw list` or simultaneous-use test.
 
 ## 9. Project development approach
 
