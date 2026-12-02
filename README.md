@@ -34,6 +34,7 @@ The source archive is stored in the repository. It is not attached as an asset t
 - [Project status](PROJECT-STATUS.md)
 - [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md)
 - [Final technical report](FINAL-TECHNICAL-REPORT.md)
+- [Build and installation instructions](BUILD-AND-INSTALL.md)
 - [Linux 7.2 compatibility notes](LINUX-7.2-COMPATIBILITY.md)
 - [Repository contents and archive-verification plan](REPOSITORY-CONTENTS.md)
 
