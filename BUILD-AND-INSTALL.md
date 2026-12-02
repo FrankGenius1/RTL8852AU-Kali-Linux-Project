@@ -1,0 +1,72 @@
+# Build and installation notes
+
+This guide records the build procedure used for the TP-Link Archer TX20U Plus New (RTL8852AU) investigation on Kali Linux Rolling 2026.3.
+
+## Recorded environment
+
+- Kernel: `7.2.15+kali-amd64`
+- Architecture: `x86_64`
+- USB ID: `2357:013f`
+- Kernel module: `8852au`
+- Source tree directory: `rtl8852au-1.18.0`
+
+These commands describe the recorded environment. Re-check the running kernel and install its matching kernel headers before building on another system.
+
+## Build with concurrent mode enabled
+
+From the root of the extracted source tree, run:
+
+```bash
+make -j2 CONFIG_CONCURRENT_MODE=y
+```
+
+The source archive's Makefile default is `CONFIG_CONCURRENT_MODE=n`. The explicit command-line override is important: the successful 2026-12-02 build's compiler command records included `-DCONFIG_CONCURRENT_MODE`.
+
+The recorded build completed through module linking and BTF generation. It emitted non-fatal compiler warnings, including missing-prototype and enum-conversion warnings. A successful build does not by itself prove simultaneous operation of two interfaces.
+
+## Install the module
+
+The following commands install the built module for the currently running kernel:
+
+```bash
+sudo install -D -m 0644 8852au.ko /lib/modules/$(uname -r)/extra/8852au.ko
+sudo depmod -a
+```
+
+Restart Kali so that the kernel loads the newly installed module rather than a copy that may already be resident in memory.
+
+## Verify the module
+
+After restarting, check:
+
+```bash
+modinfo -n 8852au
+modinfo 8852au | grep -E '^(filename|version|vermagic):'
+lsmod | grep 8852au
+```
+
+For the recorded installation, the module path was:
+
+```
+/lib/modules/7.2.15+kali-amd64/extra/8852au.ko
+```
+
+The reported embedded version string was `v1.15.0.1-0-g487ee886.20210714`. This differs from the source directory/package designation `1.18.0`; these identifiers should not be treated as interchangeable.
+
+The SHA-256 recorded for the built module was:
+
+```
+71591e4f53d18fd073dccc30b10cca607cd7da0fbc1488c9663d01a2b988438d
+```
+
+## Feature-validation status
+
+The build configuration and successful module installation/load were confirmed in the recorded environment.
+
+The following still require separate practical evidence:
+- The runtime `iw list` output advertises the expected interface combinations.
+- Two interfaces can be operated simultaneously.
+- Monitor mode is stable in the intended configuration.
+- Packet injection works in a controlled, authorized test.
+
+Do not infer these capabilities solely from the compile flag, module load, or appearance of interface names.
