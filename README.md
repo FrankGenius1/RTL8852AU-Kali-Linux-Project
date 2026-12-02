@@ -6,22 +6,25 @@ This repository records an investigation of the TP-Link Archer TX20U Plus New US
 
 The driver source and kernel-compatibility work originate in and include contributions from the upstream [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build) project. This repository distinguishes that upstream work from the hardware observations made for this project.
 
-## Project findings
+## Latest project status
 
-In the recorded Kali Linux Rolling 2026.3 / kernel `7.2.15+kali-amd64` environment:
+On Kali Linux Rolling 2026.3 with kernel `7.2.15+kali-amd64`, the project has now:
+- Built the driver with `CONFIG_CONCURRENT_MODE=y`.
+- Confirmed `-DCONFIG_CONCURRENT_MODE` in the compiler command records.
+- Installed the resulting `8852au.ko` in the kernel's `extra` module directory.
+- Rebooted and confirmed that `8852au` is loaded.
 
-- The adapter was recognized and the `8852au` module was loaded.
-- Two wireless interface names, `wlan0` and `wlan1`, were observed.
-- NetworkManager recognized the interfaces.
-- A scan on `wlan1` returned results.
+The adapter was previously observed exposing two wireless interface names, `wlan0` and `wlan1`; NetworkManager recognized them, and a scan on `wlan1` returned results.
 
-**Important limitation:** Seeing two interface names does not, by itself, prove fully concurrent operation. The available records do not yet conclusively validate simultaneous VIF use, monitor-mode stability, or packet injection. See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md) and the [Final technical report](FINAL-TECHNICAL-REPORT.md).
+**Important limitation:** The latest concurrent-mode module has not yet undergone a post-install `iw list` check or a controlled simultaneous two-interface test. The project therefore confirms the concurrent-mode build and module load, but does not yet claim fully validated concurrent VIF operation, monitor-mode stability, or packet injection. See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md) and the [Project status](PROJECT-STATUS.md).
 
 ## Source archive
 
 The repository contains [`rtl8852au-source-bundle.zip`](rtl8852au-source-bundle.zip) (approximately 11.25 MB). Use GitHub's **Download raw file** option to retrieve it.
 
-**Archive inspection completed; build verification remains pending.** The ZIP passed an integrity test and contains the `rtl8852au-1.18.0/` source tree. Its SHA-256 is recorded in [CHECKSUMS.sha256](CHECKSUMS.sha256). The firmware checksum included in the archive matches its firmware file. However, the archive's default Makefile sets `CONFIG_CONCURRENT_MODE = n`, which defaults `CONFIG_IFACE_NUMBER` to 1. This is not a concurrent dual-interface build configuration. A clean extraction/build and confirmation that this archive corresponds to the previously installed module are still outstanding. The archive is not attached as an asset to GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0), which remains a documentation milestone.
+The ZIP passed an integrity test and contains the `rtl8852au-1.18.0/` source tree. Its SHA-256 is recorded in [CHECKSUMS.sha256](CHECKSUMS.sha256). The firmware checksum included in the archive matches its firmware file. The archive's default Makefile setting is `CONFIG_CONCURRENT_MODE = n`; the latest build explicitly overrode this with `CONFIG_CONCURRENT_MODE=y`.
+
+The source archive is stored in the repository. It is not attached as an asset to GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0), which remains a documentation milestone.
 
 ## Documentation
 
