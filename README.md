@@ -48,6 +48,21 @@ The source archive passed an integrity test and contains the rtl8852au-1.18.0 so
 - [Linux 7.2 compatibility notes](LINUX-7.2-COMPATIBILITY.md)
 - [Repository contents and archive-verification plan](REPOSITORY-CONTENTS.md)
 
+## Upstream contributors and acknowledgements
+
+The driver used as the basis for this investigation builds on work from the wider RTL8852AU Linux community. The following people and organisations are credited by the upstream [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build) project. Their contributions belong to that upstream project and its history; they are acknowledged here in recognition of the source code and community work on which this project relies.
+
+- **Realtek Semiconductor Corp.** — original vendor driver.
+- **[lwfinger](https://github.com/lwfinger)** — long-running community Linux packaging.
+- **[morrownr](https://github.com/morrownr)** — USB Wi-Fi adapter documentation, USB-ID references and maintenance patterns.
+- **[Joan Sala (jsiwrk)](https://github.com/jsiwrk)** — TP-Link Archer TX35U Plus USB ID and a kernel 6.8 build fix.
+- **[74Thirsty (gadgetsaavy)](https://github.com/74Thirsty)** — D-Link DWA-1850 USB ID and Parrot OS testing.
+- **[Omelug](https://github.com/Omelug)** — hardware report that helped identify DKMS module-path and USB-hub binding issues.
+- **[PierreGrillet](https://github.com/PierreGrillet)** — crash reports that helped identify driver stability issues.
+- **[WimLee115](https://github.com/WimLee115)** — upstream fork maintenance, kernel-compatibility patches, test suite and dashboard.
+
+For the complete and current upstream acknowledgements, see the upstream [Credits](https://github.com/WimLee115/rtl8852au-build#credits) section and [contributors list](https://github.com/WimLee115/rtl8852au-build/blob/main/CONTRIBUTORS.md).
+
 ## Attribution and scope
 
 This is an independent project record, not an official release by Realtek, TP-Link, Kali Linux, or the upstream repository maintainer. Upstream source, licensing, and attribution notices must be preserved when the source archive is validated or redistributed.
