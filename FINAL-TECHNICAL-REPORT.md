@@ -167,3 +167,47 @@ Further configuration-specific tests and documentation are required before those
 This report was prepared as part of the project owner's technical collaboration with **ChatGPT (OpenAI)**, under the personal collaboration name **Genius**, assigned by the project owner.
 
 The project and its findings are independently maintained by the repository owner. This acknowledgement does not imply official sponsorship, endorsement or ownership by OpenAI, Kali Linux, Realtek or TP-Link.
+
+
+---
+
+## 12. Addendum — concurrent-mode build and module load (2026-12-02)
+
+This addendum records work completed after the earlier observations described above. It supersedes the earlier statements in this report that the concurrent-mode candidate build and installation were still pending.
+
+The source tree used was `~/Desktop/RTL8852AU-GITHUB/rtl8852au-1.18.0`. The driver was built with:
+
+```bash
+make -j2 CONFIG_CONCURRENT_MODE=y
+```
+
+The build completed through module linking and BTF generation. The compiler command records included `-DCONFIG_CONCURRENT_MODE`, confirming that the concurrent-mode define was applied. Compiler warnings were emitted, including missing-prototype and enum-conversion warnings, but they did not prevent the module from being produced.
+
+The resulting module was copied to:
+
+```
+/lib/modules/7.2.15+kali-amd64/extra/8852au.ko
+```
+
+After `sudo depmod -a` and a system restart, `modinfo -n 8852au` resolved to that path and `lsmod` showed `8852au` loaded. The reported vermagic was `7.2.15+kali-amd64 SMP preempt mod_unload`. The module's embedded version string remained `v1.15.0.1-0-g487ee886.20210714`; this is distinct from the source package designation `1.18.0`.
+
+The SHA-256 recorded for the newly built module was:
+
+`71591e4f53d18fd073dccc30b10cca607cd7da0fbc1488c9663d01a2b988438d`
+
+A backup of the previously installed module was retained at `~/Desktop/RTL8852AU-GITHUB/backup-current-driver/8852au-old.ko`.
+
+### Updated validation status
+
+| Item | Status |
+|---|---|
+| Concurrent-mode compile define | Confirmed in compiler command records |
+| Module build | Completed |
+| Module copied to kernel module directory | Completed |
+| Module found after reboot | Confirmed |
+| Module loaded after reboot | Confirmed by `lsmod` |
+| Runtime interface-combination report from `iw list` | Not yet checked after this installation |
+| Simultaneous operation of two interfaces with this build | Not yet re-tested |
+| Monitor-mode stability and packet injection | Not established by this addendum |
+
+The current evidence therefore confirms a successful concurrent-mode build, installation and module load. It does **not** yet prove practical simultaneous dual-interface operation. The earlier observations of `wlan0` and `wlan1` and a successful scan on `wlan1` remain historical observations and should not be conflated with a post-install concurrent-use test.
