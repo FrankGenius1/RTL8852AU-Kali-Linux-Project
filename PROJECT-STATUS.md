@@ -63,6 +63,5 @@ The repository archive `rtl8852au-source-bundle.zip` was inspected:
 Archive SHA-256: `86d6196964b97721fdb85fe7259768635b3b80411c42f1368cee6f666eb2c760` (also recorded in [CHECKSUMS.sha256](CHECKSUMS.sha256)).
 
 ## Remaining work
-1. Update the repository with the latest build and installation record.
-2. When convenient, perform a short, targeted `iw list` check and one controlled two-interface test; no lengthy troubleshooting session is required.
-3. Attach the source archive to GitHub Release `v0.1.0` if a release asset is still desired. It is currently stored in the repository, not attached as a release asset.
+1. When convenient, perform a short, targeted `iw list` check and one controlled two-interface test. This is optional follow-up validation; no lengthy troubleshooting session is required.
+2. Attach the source archive to GitHub Release `v0.1.0` if a release asset is still desired. It is currently stored in the repository, not attached as a release asset.
