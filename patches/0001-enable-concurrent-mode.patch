@@ -1,0 +1,7 @@
+diff --git a/Makefile b/Makefile
+index 0000000..0000000 100644
+--- a/Makefile
++++ b/Makefile
+@@
+-CONFIG_CONCURRENT_MODE = n
++CONFIG_CONCURRENT_MODE = y
