@@ -46,3 +46,11 @@ GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Pro
 
 1. When convenient, perform a short, targeted iw list check and one controlled two-interface test. This is optional follow-up validation; no lengthy troubleshooting session is required.
 2. Further clarify and, if possible, document the exact relationship between the release snapshot, the repository source archive, and the local source tree used for the 2026-12-02 build.
+
+## Source configuration update — 2026-12-04
+
+A source-only change has been prepared in the GitHub working copy: the Makefile default is changed from `CONFIG_CONCURRENT_MODE = n` to `CONFIG_CONCURRENT_MODE = y`. The corresponding patch is published at [patches/0001-enable-concurrent-mode.patch](patches/0001-enable-concurrent-mode.patch), with source-level rationale and application notes in [SOURCE-CONCURRENT-MODE-CHANGE.md](SOURCE-CONCURRENT-MODE-CHANGE.md).
+
+Source inspection confirmed that enabling the option selects `CONFIG_IFACE_NUMBER=2` in `include/drv_conf.h` and enables the virtual-interface creation path in the USB initialization code. This describes intended source behavior only.
+
+**Validation status:** this newly prepared default-setting change has not yet been built or tested on the adapter. The earlier 2026-12-02 build record above used the explicit command-line override `CONFIG_CONCURRENT_MODE=y`; it is separate evidence and must not be presented as a test of this new patch. The repository's original `rtl8852au-source-bundle.zip` has not been modified.
