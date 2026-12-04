@@ -28,6 +28,8 @@ On Kali Linux Rolling 2026.3 with kernel 7.2.15+kali-amd64, the project has now:
 
 The adapter was previously observed exposing two wireless interface names, wlan0 and wlan1; NetworkManager recognized them, and a scan on wlan1 returned results.
 
+**Source configuration update — 2026-12-04:** A separate patch now changes the source Makefile default to `CONFIG_CONCURRENT_MODE = y`. The repository's original source ZIP remains unchanged; see [the source-change note](SOURCE-CONCURRENT-MODE-CHANGE.md) and [patch file](patches/0001-enable-concurrent-mode.patch). This new default-setting change has not yet been rebuilt or hardware-tested.
+
 **Important limitation:** The latest concurrent-mode module has not yet undergone a post-install iw list check or a controlled simultaneous two-interface test. The project therefore confirms the concurrent-mode build and module load, but does not yet claim fully validated concurrent VIF operation, monitor-mode stability, or packet injection. See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md) and the [Project status](PROJECT-STATUS.md).
 
 ## Source archives and release
@@ -47,6 +49,7 @@ The source archive passed an integrity test and contains the rtl8852au-1.18.0 so
 - [Final technical report](FINAL-TECHNICAL-REPORT.md)
 - [Linux 7.2 compatibility notes](LINUX-7.2-COMPATIBILITY.md)
 - [Repository contents and archive-verification plan](REPOSITORY-CONTENTS.md)
+- [Concurrent-mode source change and patch](SOURCE-CONCURRENT-MODE-CHANGE.md)
 
 ## Upstream contributors and acknowledgements
 
