@@ -4,7 +4,6 @@
 
 *Product image: TP-Link Archer TX20U Plus. Official product image from [TP-Link](https://www.tp-link.com/de/home-networking/wifi-router/archer-tx20u-plus/); shown for hardware identification, not as a project-produced photograph.*
 
-
 ![RTL8852AU concurrent-mode build architecture](assets/images/rtl8852au-dual-interface-build.svg)
 
 **Independent hardware investigation and technical documentation**
@@ -49,6 +48,7 @@ The source archive passed an integrity test and contains the rtl8852au-1.18.0 so
 - [Linux 7.2 compatibility notes](LINUX-7.2-COMPATIBILITY.md)
 - [Repository contents and archive-verification plan](REPOSITORY-CONTENTS.md)
 - [Concurrent-mode source change and patch](SOURCE-CONCURRENT-MODE-CHANGE.md)
+- [Image assets and diagram notes](assets/images/README.md)
 
 ## Upstream contributors and acknowledgements
 
