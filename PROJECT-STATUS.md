@@ -47,9 +47,11 @@ GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Pro
 1. When convenient, perform a short, targeted iw list check and one controlled two-interface test. This is optional follow-up validation; no lengthy troubleshooting session is required.
 2. Further clarify and, if possible, document the exact relationship between the release snapshot, the repository source archive, and the local source tree used for the 2026-12-02 build.
 
-## Source configuration update — 2026-12-04
+## Source configuration update — 2026-12-05
 
 The source-only change is now applied to the repository's top-level Makefile: the default is `CONFIG_CONCURRENT_MODE = y`. The original one-line patch is preserved at [patches/0001-enable-concurrent-mode.patch](patches/0001-enable-concurrent-mode.patch), with source-level rationale and application notes in [SOURCE-CONCURRENT-MODE-CHANGE.md](SOURCE-CONCURRENT-MODE-CHANGE.md).
+
+The DKMS build configuration also passes `CONFIG_CONCURRENT_MODE=y` explicitly and limits the build to two parallel jobs. The DKMS installation path is documented in [BUILD-AND-INSTALL.md](BUILD-AND-INSTALL.md).
 
 Source inspection confirmed that enabling the option selects `CONFIG_IFACE_NUMBER=2` in `include/drv_conf.h` and enables the virtual-interface creation path in the USB initialization code. This describes intended source behavior only.
 
