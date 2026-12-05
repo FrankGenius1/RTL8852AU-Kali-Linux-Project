@@ -66,3 +66,15 @@ For a concise follow-up verification, record:
 3. One controlled simultaneous-use result.
 
 Record the adapter model, USB ID, kernel version, source revision, exact build configuration, and test outcome. Avoid publishing personal network details or captures containing identifiable information.
+
+## Follow-up connection observation — 2026-12-05
+
+A later check on the same Kali/VirtualBox setup showed both `wlan0` and `wlan1` listed under `phy#0`. NetworkManager reported `wlan1` as connected and `wlan0` as disconnected. A saved WPA-PSK connection profile was assigned to `wlan0`; activation failed with the NetworkManager error `802.1X supplicant failed`. The NetworkManager journal recorded:
+
+```
+failure to add network: invalid message format
+```
+
+The installed package versions at the time were NetworkManager `1.58.1-1+b1` and wpa_supplicant `2:2.11-7`.
+
+This observation confirms that the second interface was enumerated, but the attempted second WLAN connection did not succeed. The journal error occurs during the NetworkManager/WPA-supplicant configuration sequence. Its root cause has not been identified, so it must not be attributed conclusively to the driver. No claim of two simultaneous independent WLAN connections is made.
