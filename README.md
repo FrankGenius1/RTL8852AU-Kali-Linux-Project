@@ -1,5 +1,10 @@
 # RTL8852AU Kali Linux Project
 
+![TP-Link Archer TX20U Plus — official product photo](https://static.tp-link.com/upload/image-line/Archer_TX20U_Plus_2000px_normal_20230809095804d.jpg)
+
+*Product image: TP-Link Archer TX20U Plus. Official product image from [TP-Link](https://www.tp-link.com/de/home-networking/wifi-router/archer-tx20u-plus/); shown for hardware identification, not as a project-produced photograph.*
+
+
 ![RTL8852AU concurrent-mode build architecture](assets/images/rtl8852au-dual-interface-build.svg)
 
 **Independent hardware investigation and technical documentation**
