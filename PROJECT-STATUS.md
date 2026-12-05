@@ -54,3 +54,9 @@ A source-only change has been prepared in the GitHub working copy: the Makefile 
 Source inspection confirmed that enabling the option selects `CONFIG_IFACE_NUMBER=2` in `include/drv_conf.h` and enables the virtual-interface creation path in the USB initialization code. This describes intended source behavior only.
 
 **Validation status:** this newly prepared default-setting change has not yet been built or tested on the adapter. The earlier 2026-12-02 build record above used the explicit command-line override `CONFIG_CONCURRENT_MODE=y`; it is separate evidence and must not be presented as a test of this new patch. The repository's original `rtl8852au-source-bundle.zip` has not been modified.
+
+## Follow-up hardware observation — 2026-12-05
+
+Both wireless interfaces were present under the same `phy#0`. NetworkManager reported the first interface as connected and the second as disconnected. Attempting to activate a saved WPA-PSK profile on the second interface failed with `802.1X supplicant failed`; the journal reported `failure to add network: invalid message format`. NetworkManager was `1.58.1-1+b1` and wpa_supplicant was `2:2.11-7`.
+
+This confirms interface enumeration but not a successful second connection. The failure occurred during connection configuration through NetworkManager/WPA-supplicant; its root cause remains undetermined. No simultaneous two-connection capability is claimed. See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md).
