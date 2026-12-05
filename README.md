@@ -8,7 +8,7 @@
 
 **Independent hardware investigation and technical documentation**
 
-> **Installation guide:** Start here: [BUILD-AND-INSTALL.md – complete build and installation instructions](BUILD-AND-INSTALL.md). It covers the recorded Kali/kernel environment, concurrent-mode build command, module installation, reboot, and verification.
+> **Installation guide:** Start here: [BUILD-AND-INSTALL.md – complete build and installation instructions](BUILD-AND-INSTALL.md). It covers the recorded Kali/kernel environment, concurrent-mode build command, manual module installation, optional DKMS installation, reboot, and verification.
 
 This repository records an investigation of the TP-Link Archer TX20U Plus New USB Wi-Fi adapter (Realtek RTL8852AU, USB ID 2357:013f) on Kali Linux.
 
