@@ -37,6 +37,34 @@ sudo depmod -a
 
 Restart Kali so that the kernel loads the newly installed module rather than a copy that may already be resident in memory.
 
+## Optional DKMS installation
+
+The repository also includes `dkms.conf`, `dkms-install.sh`, and `dkms-remove.sh`. The DKMS build configuration explicitly uses two build jobs and passes `CONFIG_CONCURRENT_MODE=y`; it does not depend on the Makefile default.
+
+Use the DKMS route **instead of** the manual module-copy procedure above, not on top of an already installed copy of the same module.
+
+Before installation, confirm that the matching kernel headers are installed and check the current DKMS registrations:
+
+```bash
+dkms status
+```
+
+The installer supports a non-mutating command preview:
+
+```bash
+sudo ./dkms-install.sh --dry-run
+```
+
+If the preview is appropriate and the source path `/usr/src/rtl8852au-1.18.0` does not already exist, run:
+
+```bash
+sudo ./dkms-install.sh
+```
+
+The script copies the source into `/usr/src/rtl8852au-1.18.0`, then runs DKMS add, build, and install, followed by `depmod` and a module load attempt. It deliberately stops if that source path already exists; it does not automatically delete an earlier DKMS registration or source tree. Preserve existing driver files before resolving such a conflict.
+
+The included removal script can remove **all registered DKMS versions** of this package and attempt to unload the module. Do not use it as a routine update command.
+
 ## Verify the module
 
 After restarting, check:
