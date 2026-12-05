@@ -10,14 +10,6 @@ This repository records an investigation of the TP-Link Archer TX20U Plus New US
 
 The driver source and kernel-compatibility work originate in and include contributions from the upstream [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build) project. This repository distinguishes that upstream work from the hardware observations made for this project.
 
-## Project gallery
-
-The three project visuals are collected here so they are visible immediately on the repository front page.
-
-| Project overview | Cyber-tech artwork | Technical poster |
-|:---:|:---:|:---:|
-| ![RTL8852AU project overview](assets/images/a_collage_style_promotional_computer_graphics_imag.png) | ![RTL8852AU cyber technology artwork](assets/images/a_polished_high_contrast_cyber_tech_themed_colla.png) | ![RTL8852AU technical poster](assets/images/a_polished_tech_themed_collage_poster_in_dark_blue.png) |
-
 ## Latest project status
 
 On Kali Linux Rolling 2026.3 with kernel 7.2.15+kali-amd64, the project has now:
