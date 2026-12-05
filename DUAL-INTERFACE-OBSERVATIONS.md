@@ -13,7 +13,7 @@ These observations establish interface enumeration and scanning in that earlier 
 
 ## Concurrent-mode source configuration
 
-The inspected source package is `rtl8852au-1.18.0`. Its Makefile defaults `CONFIG_CONCURRENT_MODE = n`. In `include/drv_conf.h`, that default results in `CONFIG_IFACE_NUMBER = 1`. In `os_dep/linux/ioctl_cfg80211.c`, the `wiphy->iface_combinations` entries are assigned only when `CONFIG_IFACE_NUMBER >= 2`.
+The downloadable `rtl8852au-source-bundle.zip` contains the original `rtl8852au-1.18.0` source tree, whose Makefile default remains `CONFIG_CONCURRENT_MODE = n`. The repository's top-level source Makefile has since been changed to default to `y`; see [SOURCE-CONCURRENT-MODE-CHANGE.md](SOURCE-CONCURRENT-MODE-CHANGE.md). In `include/drv_conf.h`, that default results in `CONFIG_IFACE_NUMBER = 1`. In `os_dep/linux/ioctl_cfg80211.c`, the `wiphy->iface_combinations` entries are assigned only when `CONFIG_IFACE_NUMBER >= 2`.
 
 For the latest build, the command used was:
 
