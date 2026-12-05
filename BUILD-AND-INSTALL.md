@@ -22,6 +22,8 @@ make -j2 CONFIG_CONCURRENT_MODE=y
 
 The source archive's Makefile default is `CONFIG_CONCURRENT_MODE=n`. The explicit command-line override is important: the successful 2026-12-02 build's compiler command records included `-DCONFIG_CONCURRENT_MODE`.
 
+**Source-version distinction:** The downloadable `rtl8852au-source-bundle.zip` is an unchanged archive whose Makefile default remains `n`. The repository's current source tree includes the separate patch that changes this default to `y`; see [SOURCE-CONCURRENT-MODE-CHANGE.md](SOURCE-CONCURRENT-MODE-CHANGE.md). The explicit build command above is intentionally retained so the requested setting is clear and reproducible with either source version. The patch has not yet been rebuilt or hardware-tested.
+
 The recorded build completed through module linking and BTF generation. It emitted non-fatal compiler warnings, including missing-prototype and enum-conversion warnings. A successful build does not by itself prove simultaneous operation of two interfaces.
 
 ## Install the module
