@@ -47,6 +47,6 @@ Check that the Makefile still contains the expected `n` line before applying the
 
 ## Validation status
 
-The repository Makefile change and its patch are now aligned. This is a **source configuration update and source-code review only**. The updated default has not yet been used for a new build or hardware test. The existing project status records the earlier concurrent-mode build, which used the explicit command-line override `CONFIG_CONCURRENT_MODE=y`; that earlier evidence must not be confused with validation of this newly applied default.
+The repository Makefile change and its patch are now aligned. The DKMS build configuration also passes `CONFIG_CONCURRENT_MODE=y` explicitly and uses two parallel jobs. This is a **source configuration update and source-code review only**. The updated default has not yet been used for a new build or hardware test. The existing project status records the earlier concurrent-mode build, which used the explicit command-line override `CONFIG_CONCURRENT_MODE=y`; that earlier evidence must not be confused with validation of this newly applied default.
 
 A future validation should separately record the build result, the runtime `iw list` interface combinations, and a controlled two-interface test. Monitor-mode stability and packet injection remain separate claims requiring their own evidence.
