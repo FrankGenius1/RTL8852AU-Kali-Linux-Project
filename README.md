@@ -24,7 +24,7 @@ On Kali Linux Rolling 2026.3 with kernel 7.2.15+kali-amd64, the project has now:
 
 The adapter was previously observed exposing two wireless interface names, wlan0 and wlan1; NetworkManager recognized them, and a scan on wlan1 returned results.
 
-**Source configuration update — 2026-12-04:** A separate patch now changes the source Makefile default to `CONFIG_CONCURRENT_MODE = y`. The repository's original source ZIP remains unchanged; see [the source-change note](SOURCE-CONCURRENT-MODE-CHANGE.md) and [patch file](patches/0001-enable-concurrent-mode.patch). This new default-setting change has not yet been rebuilt or hardware-tested.
+**Source configuration update — 2026-12-05:** The repository's top-level source Makefile now defaults to `CONFIG_CONCURRENT_MODE = y`. The one-line patch is retained for applying the same change to a clean copy of the original source ZIP, which remains unchanged. This updated repository default has not yet been rebuilt or hardware-tested; see [the source-change note](SOURCE-CONCURRENT-MODE-CHANGE.md) and [patch file](patches/0001-enable-concurrent-mode.patch).
 
 **Current hardware check — 2026-12-05:** The adapter exposed `wlan0` and `wlan1` under the same `phy#0`. NetworkManager showed `wlan1` connected and `wlan0` disconnected. An attempt to activate a saved WPA-PSK profile on `wlan0` failed inside the NetworkManager/WPA-supplicant activation sequence with `failure to add network: invalid message format`. This is a recorded connection failure; its cause has not been established, and it is not evidence that the driver itself cannot support concurrent interfaces.
 
