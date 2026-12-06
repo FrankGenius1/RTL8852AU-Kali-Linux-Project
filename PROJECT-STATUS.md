@@ -1,5 +1,21 @@
 # RTL8852AU Kali Linux Project — Status
 
+## Current project status — 2026-12-06
+
+The latest verified state is a successful DKMS installation and post-reboot runtime check for Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64` on `x86_64`.
+
+- DKMS package `rtl8852au/1.18.0` is installed and remained installed after reboot.
+- The loaded module's `srcversion` matched the installed DKMS module.
+- `wlan0` and `wlan1` appeared in managed mode under the same `phy#0`.
+- Separate scans on both interfaces returned results.
+- Runtime `iw list` advertised up to two managed/P2P-client interfaces, up to one AP/P2P-GO interface, a maximum total of two interfaces, and one channel.
+- Two simultaneous independent WLAN connections and sustained simultaneous traffic have not been demonstrated.
+- Monitor-mode stability and packet injection remain unvalidated.
+
+**Latest published release:** [v0.2.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.2.0). It includes `8852au-build-2026-12-06.ko`, intended only for the tested `7.2.15+kali-amd64` x86_64 kernel. Use the source/DKMS workflow for other kernels.
+
+The detailed evidence and limitations are documented in [FINAL-TECHNICAL-REPORT.md](FINAL-TECHNICAL-REPORT.md) and [DUAL-INTERFACE-OBSERVATIONS.md](DUAL-INTERFACE-OBSERVATIONS.md).
+
 ## Test environment
 - Kali Linux Rolling 2026.3
 - Kernel: 7.2.15+kali-amd64 (x86_64)
@@ -8,7 +24,7 @@
 - USB ID: 2357:013f
 - Module: 8852au
 
-## Latest build and installation record — 2026-12-02
+## Historical build and installation record — 2026-12-02
 
 The source tree used for the latest build was ~/Desktop/RTL8852AU-GITHUB/rtl8852au-1.18.0.
 
@@ -30,7 +46,7 @@ The latest source build explicitly enabled CONFIG_CONCURRENT_MODE. In the inspec
 
 Earlier hardware observations recorded two interface names (wlan0 and wlan1), NetworkManager recognition, and a successful scan on wlan1.
 
-**Not yet confirmed:** the current newly built module has not yet been checked with iw list for its advertised interface combinations, nor has simultaneous operation of both interfaces been re-tested after this installation. The build configuration and module load are confirmed; full practical concurrent VIF operation is not yet claimed.
+**Historical status at that time:** the newly built module had not yet been checked with iw list, and post-install simultaneous operation had not been re-tested. These pending checks were subsequently performed in the 2026-12-06 update below. Even after those later checks, two independent simultaneous WLAN connections and sustained simultaneous traffic remain unverified.
 
 ## Source archive inspection
 
@@ -38,14 +54,18 @@ The repository archive rtl8852au-source-bundle.zip was inspected: 11,253,024 byt
 
 Archive SHA-256: 86d6196964b97721fdb85fe7259768635b3b80411c42f1368cee6f666eb2c760 (also recorded in CHECKSUMS.sha256).
 
-## GitHub release
+## GitHub releases
 
-GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) is published as the initial documentation milestone (GitHub currently reports it as a normal published release, not a pre-release). Its attached ZIP is an older project snapshot from 2026-11-27; it does not include the December 6 DKMS and runtime verification updates documented below. The file RTL8852AU-Abschlussstand-2026-11-27.zip is attached as a release asset (11,345,301 bytes). It is distinct from the repository's rtl8852au-source-bundle.zip.
+GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) is the initial documentation milestone. Its attached ZIP is an older project snapshot from 2026-11-27; it does not include the December 6 DKMS and runtime verification updates. The file `RTL8852AU-Abschlussstand-2026-11-27.zip` is attached as a release asset (11,345,301 bytes). It is distinct from the repository's `rtl8852au-source-bundle.zip`.
+
+GitHub Release [v0.2.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.2.0) is published and marked as the latest release. Its binary asset [`8852au-build-2026-12-06.ko`](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/download/v0.2.0/8852au-build-2026-12-06.ko) is intended only for Kali kernel `7.2.15+kali-amd64` on `x86_64`; it is not a universal driver binary.
 
 ## Remaining work
 
-1. When convenient, perform a short, targeted iw list check and one controlled two-interface test. This is optional follow-up validation; no lengthy troubleshooting session is required.
-2. Further clarify and, if possible, document the exact relationship between the release snapshot, the repository source archive, and the local source tree used for the 2026-12-02 build.
+1. If stronger reproducibility is desired, compare the published source archive byte-for-byte with the exact local source tree used for the December 6 DKMS build.
+2. Optionally perform a clean extraction/build from the published source archive against the target kernel and headers.
+3. Only if desired and without exposing private network details, conduct a controlled test of simultaneous independent WLAN connections and sustained traffic.
+4. Monitor-mode stability and packet injection require separate, authorized practical tests before either feature can be described as validated.
 
 ## Source configuration update — 2026-12-05
 
