@@ -1,10 +1,10 @@
-# Draft release notes — v0.2.0
+# Release notes — v0.2.0
 
-**Status: prepared for review; not yet published.**
+**Status: published on December 6, 2026.**
 
-## RTL8852AU Kali Linux Project — December 6, 2026 documentation update
+## RTL8852AU Kali Linux Project — December 6, 2026 release
 
-This release candidate updates the project record for the TP-Link Archer TX20U Plus New / Realtek RTL8852AU USB adapter (USB ID `2357:013f`) on Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64`.
+This release updates the project record for the TP-Link Archer TX20U Plus New / Realtek RTL8852AU USB adapter (USB ID `2357:013f`) on Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64`.
 
 ### Verified since v0.1.0
 
@@ -24,7 +24,7 @@ These observations do not prove two simultaneous independent WLAN connections or
 
 The source/DKMS package designation is `1.18.0`. The module's embedded version string remains `v1.15.0.1-0-g487ee886.20210714`; these are distinct identifiers.
 
-This is a project documentation release, not a claim that a new standalone binary driver package has been published. The existing v0.1.0 asset is an older snapshot dated 2026-11-27. Do not attach that old ZIP to v0.2.0 as though it contained the December 6 changes.
+Release v0.2.0 includes the prebuilt kernel module `8852au-build-2026-12-06.ko` for Kali Linux kernel `7.2.15+kali-amd64` (x86_64). This is a kernel-specific module, not a universal binary for other kernel versions and not a replacement for the DKMS source. The v0.1.0 ZIP asset remains an older snapshot dated 2026-11-27 and does not contain the December 6 updates.
 
 ### Included documentation
 
@@ -34,12 +34,6 @@ This is a project documentation release, not a claim that a new standalone binar
 - Updated final technical report.
 - Clarified release asset scope and source archive distinction.
 
-### Suggested release title
+### Published GitHub release
 
-RTL8852AU Project — DKMS Installation and Dual-Interface Runtime Checks
-
-### Suggested GitHub release description
-
-The December 6, 2026 documentation milestone records a successful DKMS installation for Kali Linux kernel 7.2.15, persistence after reboot, two managed interfaces exposed under one PHY, separate successful scans on both interfaces, and the runtime interface-combination declaration.
-
-The project does not claim fully validated simultaneous dual-connection operation, monitor-mode stability, or packet injection. See the repository documentation for the exact test scope and limitations.
+The release is published as [v0.2.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.2.0). The release page contains the prebuilt kernel module asset described above.
