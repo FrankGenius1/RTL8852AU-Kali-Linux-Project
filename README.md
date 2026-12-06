@@ -14,21 +14,30 @@ This repository records an investigation of the TP-Link Archer TX20U Plus New US
 
 The driver source and kernel-compatibility work originate in and include contributions from the upstream [WimLee115/rtl8852au-build](https://github.com/WimLee115/rtl8852au-build) project. This repository distinguishes that upstream work from the hardware observations made for this project.
 
-## Latest project status
+## Latest project status — 2026-12-06
 
-On Kali Linux Rolling 2026.3 with kernel 7.2.15+kali-amd64, the project has now:
-- Built the driver with CONFIG_CONCURRENT_MODE=y.
-- Confirmed -DCONFIG_CONCURRENT_MODE in the compiler command records.
-- Installed the resulting 8852au.ko in the kernel's extra module directory.
-- Rebooted and confirmed that 8852au is loaded.
+Test environment: Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64`, x86_64, Oracle VirtualBox.
 
-The adapter was previously observed exposing two wireless interface names, wlan0 and wlan1; NetworkManager recognized them, and a scan on wlan1 returned results.
+The current driver build has now been installed through DKMS and verified after a reboot:
 
-**Source configuration update — 2026-12-05:** The repository's top-level source Makefile now defaults to `CONFIG_CONCURRENT_MODE = y`. The one-line patch is retained for applying the same change to a clean copy of the original source ZIP, which remains unchanged. This updated repository default has not yet been rebuilt or hardware-tested; see [the source-change note](SOURCE-CONCURRENT-MODE-CHANGE.md) and [patch file](patches/0001-enable-concurrent-mode.patch).
+- DKMS package: `rtl8852au/1.18.0`.
+- DKMS status: installed for `7.2.15+kali-amd64`.
+- Installed module path: `/lib/modules/7.2.15+kali-amd64/updates/dkms/8852au.ko.xz`.
+- The module was loaded after reboot.
+- The loaded module's `srcversion` matched the installed DKMS module's `srcversion`.
 
-**Current hardware check — 2026-12-05:** The adapter exposed `wlan0` and `wlan1` under the same `phy#0`. NetworkManager showed `wlan1` connected and `wlan0` disconnected. An attempt to activate a saved WPA-PSK profile on `wlan0` failed inside the NetworkManager/WPA-supplicant activation sequence with `failure to add network: invalid message format`. This is a recorded connection failure; its cause has not been established, and it is not evidence that the driver itself cannot support concurrent interfaces.
+With the TP-Link adapter attached, the driver exposed `wlan0` and `wlan1` under the same `phy#0`. Both interfaces were in managed mode, and a scan on each interface returned results.
 
-**Important limitation:** Two interfaces being enumerated, and the driver advertising interface combinations, do not prove simultaneous independent operation. The project confirms the concurrent-mode build and module load, but does not yet claim fully validated concurrent VIF operation, monitor-mode stability, or packet injection. See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md) and the [Project status](PROJECT-STATUS.md).
+The runtime `iw list` output advertised these interface combinations:
+
+- Up to two `managed` or `P2P-client` interfaces.
+- Up to one `AP` or `P2P-GO` interface.
+- Maximum total of two interfaces.
+- One channel.
+
+These are meaningful runtime observations of the configured driver. **They do not yet prove sustained simultaneous traffic or two independently connected WLAN sessions.** Monitor-mode stability and packet injection also remain separate, unvalidated tests. No private network names or credentials are included in this project record.
+
+The source Makefile defaults to `CONFIG_CONCURRENT_MODE = y`; the DKMS build configuration also explicitly passes `CONFIG_CONCURRENT_MODE=y` and limits parallel compilation to two jobs. See [the source-change note](SOURCE-CONCURRENT-MODE-CHANGE.md), [dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md), and [project status](PROJECT-STATUS.md).
 
 ## Source archives and release
 
@@ -36,7 +45,7 @@ The repository contains [rtl8852au-source-bundle.zip](rtl8852au-source-bundle.zi
 
 The separate GitHub [Release v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) includes the uploaded project snapshot RTL8852AU-Abschlussstand-2026-11-27.zip (approximately 11.35 MB). The two ZIP files have different names and contents and should not be treated as interchangeable. Release v0.1.0 is currently marked as a pre-release documentation milestone.
 
-The source archive passed an integrity test and contains the rtl8852au-1.18.0 source tree. The firmware checksum included in the archive matches its firmware file. Its default Makefile setting is CONFIG_CONCURRENT_MODE = n; the latest recorded build explicitly overrode this with CONFIG_CONCURRENT_MODE=y.
+The source archive passed an integrity test and contains the rtl8852au-1.18.0 source tree. The firmware checksum included in the archive matches its firmware file. Its original Makefile default is `CONFIG_CONCURRENT_MODE = n`; the repository's source Makefile has the concurrent-mode default enabled, and the preserved patch documents that one-line change. The DKMS build passes the option explicitly.
 
 ## Documentation
 
