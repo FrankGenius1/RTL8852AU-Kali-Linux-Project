@@ -44,6 +44,10 @@ The SHA-256 recorded for the newly built module was:
 
 `71591e4f53d18fd073dccc30b10cca607cd7da0fbc1488c9663d01a2b988438d`
 
+## Historical note
+
+The statements in the following section that runtime combinations and post-install two-interface checks were not yet confirmed describe the earlier 2026-12-02 state. They are superseded by the **Latest runtime verification — 2026-12-06** section at the end of this document.
+
 ## Current evidence limits
 
 The following are confirmed:
