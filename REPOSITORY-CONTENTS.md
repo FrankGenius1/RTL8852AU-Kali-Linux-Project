@@ -21,16 +21,19 @@ The extracted driver source directories are inside the source ZIP archive rather
 
 ## Remaining verification
 
-1. Clarify whether the exact source archive is identical to the local source tree used for the 2026-12-02 build. The build log confirms the concurrent-mode define, and the installed module was loaded successfully, but the available records do not establish a byte-for-byte source-tree match.
-2. When convenient, perform a clean extraction/build against the target kernel and headers if reproducibility from the repository archive needs to be demonstrated.
-3. Validate the intended concurrent configuration separately. The source archive's default Makefile sets CONFIG_CONCURRENT_MODE = n; include/drv_conf.h then sets CONFIG_IFACE_NUMBER = 1. The concurrent interface-combination advertisement is conditional on an interface count of at least two. The latest local build explicitly overrode the default with CONFIG_CONCURRENT_MODE=y, but post-install simultaneous operation has not yet been verified.
-4. Preserve all upstream attribution and licence notices.
+1. The exact source archive has not been proven byte-for-byte identical to the local source tree used for the December 6 DKMS build.
+2. A clean extraction/build from the published source archive against the target kernel and headers has not yet been recorded.
+3. Practical simultaneous independent WLAN connections and sustained simultaneous traffic remain unverified. The runtime interface-combination declaration is documented above, but it is not a substitute for simultaneous-use testing.
+4. Monitor-mode stability and packet injection remain unvalidated.
+5. Preserve all upstream attribution and licence notices.
 
 ## Release status
 
 GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) remains the initial documentation milestone. It is a normal published release, not a pre-release. Its sole uploaded asset is the older `RTL8852AU-Abschlussstand-2026-11-27.zip` snapshot (11,345,301 bytes); it does not contain the December 6 updates and is not the same file as `rtl8852au-source-bundle.zip`.
 
-The v0.2.0 release notes are prepared in [RELEASE_NOTES_v0.2.0.md](RELEASE_NOTES_v0.2.0.md). The current repository state is available through GitHub's automatically generated source archives (ZIP and tar.gz) for the selected commit or tag. No separate binary driver package is included. The v0.2.0 tag and release have not been published.
+GitHub Release [v0.2.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.2.0) is published and marked as the latest release. It includes the prebuilt module asset [`8852au-build-2026-12-06.ko`](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/download/v0.2.0/8852au-build-2026-12-06.ko), intended only for Kali kernel `7.2.15+kali-amd64` on `x86_64`. It is kernel-specific and is not a universal binary or a replacement for the source/DKMS workflow on other kernels.
+
+The current repository state is also available through GitHub's automatically generated source archives (ZIP and tar.gz) for the selected commit or tag.
 
 ## Related documentation
 
