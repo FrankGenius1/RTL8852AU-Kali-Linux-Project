@@ -40,7 +40,7 @@ Archive SHA-256: 86d6196964b97721fdb85fe7259768635b3b80411c42f1368cee6f666eb2c76
 
 ## GitHub release
 
-GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) is published as a **pre-release documentation milestone**. The file RTL8852AU-Abschlussstand-2026-11-27.zip is attached as a release asset (11,345,301 bytes). It is distinct from the repository's rtl8852au-source-bundle.zip.
+GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) is published as the initial documentation milestone (GitHub currently reports it as a normal published release, not a pre-release). Its attached ZIP is an older project snapshot from 2026-11-27; it does not include the December 6 DKMS and runtime verification updates documented below. The file RTL8852AU-Abschlussstand-2026-11-27.zip is attached as a release asset (11,345,301 bytes). It is distinct from the repository's rtl8852au-source-bundle.zip.
 
 ## Remaining work
 
