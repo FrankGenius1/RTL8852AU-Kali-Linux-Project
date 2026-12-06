@@ -18,7 +18,7 @@ It is a summary of the changes noted in the project record, not a complete patch
 
 ## Compatibility adjustments recorded
 
-The source-preparation notes identify two areas of Linux 7.2 compatibility work:
+The source-preparation notes identify two areas of Linux 7.2 compatibility work. The notes below describe the recorded preparation; they are not a claim that these changes alone caused the later successful DKMS build:
 
 1. **Kernel-header feature detection:** Makefile handling was adjusted around the availability of the header symbol `WIPHY_FLAG_SUPPORTS_5_10_MHZ`. The goal of this compatibility handling was to account for kernel-header differences without assuming the symbol is available in every target kernel.
 2. **Source-path handling for builds:** The source preparation included an adjustment involving `RTL_SRC=$(M)`, intended to address how the build references the driver source directory.
@@ -36,6 +36,26 @@ The recorded preparation included:
 - `CONFIG_WIFI_6=y`
 
 PCI, SDIO and GSPI support were disabled in that recorded configuration. These settings describe the recorded build preparation and should not be interpreted as a universal recommended configuration.
+
+## Latest build and runtime status — 2026-12-06
+
+The latest recorded build used the explicit configuration:
+
+```bash
+make -j2 CONFIG_CONCURRENT_MODE=y
+```
+
+The DKMS configuration also passed `CONFIG_CONCURRENT_MODE=y` and used two parallel jobs. DKMS package `rtl8852au/1.18.0` was installed for kernel `7.2.15+kali-amd64` and remained installed after reboot. The loaded module's `srcversion` matched the installed DKMS module.
+
+At runtime, `wlan0` and `wlan1` appeared in managed mode under the same PHY. Separate scans on both interfaces returned results. Runtime `iw list` advertised:
+
+```
+valid interface combinations:
+ * #{ managed, P2P-client } <= 2, #{ AP, P2P-GO } <= 1,
+   total <= 2, #channels <= 1
+```
+
+This confirms the runtime interface-combination declaration, not two simultaneous independent WLAN connections or sustained simultaneous traffic. Monitor-mode stability and packet injection remain unvalidated.
 
 ## Recorded installation observations
 
@@ -55,9 +75,9 @@ The source tree designation (`rtl8852au-1.18.0`) and module version string above
 
 ## Verification limits
 
-The record establishes that the driver was installed and loaded in the target environment, that two interface names (`wlan0` and `wlan1`) were observed, and that a scan on `wlan1` succeeded in a recorded test.
+The latest record establishes a DKMS installation that persisted across reboot, two managed interface names under one PHY, separate successful scans, and the runtime interface-combination declaration shown above.
 
-It does not provide a complete diff or a standalone, repeatable test proving that each compatibility edit is independently responsible for the successful build. Nor does the record conclusively validate full simultaneous VIF operation, monitor-mode operation or packet injection for this exact configuration.
+The available project record still does not provide a complete diff or a standalone, repeatable test proving that each compatibility edit is independently responsible for the successful build. Full simultaneous independent WLAN connections, sustained simultaneous traffic, monitor-mode operation and packet injection are not established.
 
 ## Reproducibility recommendations
 
