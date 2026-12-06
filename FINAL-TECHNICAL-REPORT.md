@@ -217,3 +217,56 @@ A backup of the previously installed module was retained at `~/Desktop/RTL8852AU
 | Monitor-mode stability and packet injection | Not established by this addendum |
 
 The current evidence therefore confirms a successful concurrent-mode build, installation and module load. It does **not** yet prove practical simultaneous dual-interface operation. The earlier observations of `wlan0` and `wlan1` and a successful scan on `wlan1` remain historical observations and should not be conflated with a post-install concurrent-use test.
+
+
+---
+
+## 13. Addendum — DKMS installation and runtime interface checks (2026-12-06)
+
+This addendum records the later DKMS installation and runtime checks. It updates the earlier report sections that described the runtime interface-combination table and post-install dual-interface checks as pending.
+
+### DKMS installation and reboot verification
+
+The driver was built from the prepared `rtl8852au-1.18.0` source tree for Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64`. The DKMS build configuration explicitly passed `CONFIG_CONCURRENT_MODE=y` and used two parallel jobs.
+
+The installation completed using:
+
+```bash
+sudo dkms install -m rtl8852au -v 1.18.0 --force
+```
+
+DKMS archived the pre-existing module and installed the DKMS module at:
+
+```
+/lib/modules/7.2.15+kali-amd64/updates/dkms/8852au.ko.xz
+```
+
+After a reboot:
+- `dkms status` reported `rtl8852au/1.18.0` installed for `7.2.15+kali-amd64`.
+- The `8852au` module was loaded.
+- The loaded module's `srcversion` matched the `srcversion` reported by `modinfo` for the installed DKMS module.
+
+The embedded module version string remained `v1.15.0.1-0-g487ee886.20210714`. This is distinct from the source/DKMS package designation `1.18.0`.
+
+### Runtime wireless-interface checks
+
+With the TP-Link Archer TX20U Plus New attached:
+
+- `iw dev` showed `wlan0` and `wlan1` under the same `phy#0`.
+- Both interfaces were in managed mode.
+- A separate scan on each interface returned scan results.
+- `iw list` advertised the following runtime interface combinations:
+
+```
+valid interface combinations:
+ * #{ managed, P2P-client } <= 2, #{ AP, P2P-GO } <= 1,
+   total <= 2, #channels <= 1
+```
+
+### Updated interpretation
+
+The evidence now confirms a DKMS installation that persists across reboot, a loaded module matching the installed DKMS module, two managed interfaces exposed under one PHY, scan results from each interface, and the advertised runtime interface-combination table.
+
+It does **not** demonstrate two simultaneous independent WLAN connections or sustained simultaneous traffic. The runtime combination declaration describes what the driver advertises; it is not proof that every mode combination works reliably. Monitor-mode stability and packet injection remain unvalidated by this addendum.
+
+No private SSIDs, passwords, MAC addresses, or personal network details are included in this report.
