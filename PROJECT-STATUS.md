@@ -62,3 +62,45 @@ Source inspection confirmed that enabling the option selects `CONFIG_IFACE_NUMBE
 Both wireless interfaces were present under the same `phy#0`. NetworkManager reported the first interface as connected and the second as disconnected. Attempting to activate a saved WPA-PSK profile on the second interface failed with `802.1X supplicant failed`; the journal reported `failure to add network: invalid message format`. NetworkManager was `1.58.1-1+b1` and wpa_supplicant was `2:2.11-7`.
 
 This confirms interface enumeration but not a successful second connection. The failure occurred during connection configuration through NetworkManager/WPA-supplicant; its root cause remains undetermined. No simultaneous two-connection capability is claimed. See [Dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md).
+
+
+## Latest verification update — 2026-12-06
+
+This section supersedes earlier statements above that the current module had not yet been checked with `iw list` or that its post-install state remained unverified.
+
+### Build and DKMS installation
+
+The current source tree was built for Kali kernel `7.2.15+kali-amd64` with concurrent mode explicitly enabled and two parallel jobs. The DKMS build configuration uses:
+
+```make
+MAKE="'make' -j2 KVER=$kernelver CONFIG_CONCURRENT_MODE=y"
+```
+
+The DKMS installation completed successfully:
+
+- DKMS package/version: `rtl8852au/1.18.0`
+- Kernel: `7.2.15+kali-amd64`
+- Architecture: `x86_64`
+- DKMS status: `installed (Original modules exist)`
+- Installed module: `/lib/modules/7.2.15+kali-amd64/updates/dkms/8852au.ko.xz`
+
+The previous module was archived by DKMS during the forced installation. After reboot, DKMS still reported the package as installed and the module was loaded. The value from `/sys/module/8852au/srcversion` matched the `srcversion` reported by `modinfo` for the installed DKMS module. This verifies that the loaded module corresponded to the installed DKMS module after reboot.
+
+The embedded module version string remains `v1.15.0.1-0-g487ee886.20210714`; it is distinct from the DKMS/source package designation `1.18.0`.
+
+### Runtime interface observations
+
+With the TP-Link Archer TX20U Plus New attached:
+
+- `wlan0` and `wlan1` were both present under `phy#0`.
+- Both interfaces reported managed mode.
+- Separate scan commands on `wlan0` and `wlan1` each returned scan results.
+- Runtime `iw list` advertised: `#{ managed, P2P-client } <= 2`, `#{ AP, P2P-GO } <= 1`, `total <= 2`, and `#channels <= 1`.
+
+These results confirm that the installed driver exposed two managed interfaces on one PHY, that each could scan, and that the kernel-visible interface-combination declaration was present.
+
+### Validation boundary
+
+The tests did not establish two simultaneous independent WLAN connections or sustained simultaneous traffic. The interface-combination declaration describes the modes the driver advertises; it is not proof that every combination works reliably in practice. Monitor-mode stability and packet injection have not been validated by this update.
+
+No SSIDs, passwords, MAC addresses, or private network details are included. See [DUAL-INTERFACE-OBSERVATIONS.md](DUAL-INTERFACE-OBSERVATIONS.md) for the concise hardware observations.
