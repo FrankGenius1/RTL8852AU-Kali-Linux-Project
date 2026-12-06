@@ -78,3 +78,59 @@ failure to add network: invalid message format
 The installed package versions at the time were NetworkManager `1.58.1-1+b1` and wpa_supplicant `2:2.11-7`.
 
 This observation confirms that the second interface was enumerated, but the attempted second WLAN connection did not succeed. The journal error occurs during the NetworkManager/WPA-supplicant configuration sequence. Its root cause has not been identified, so it must not be attributed conclusively to the driver. No claim of two simultaneous independent WLAN connections is made.
+
+
+## Latest runtime verification — 2026-12-06
+
+The DKMS-installed `rtl8852au/1.18.0` module was checked after a reboot on Kali Linux Rolling 2026.3 with kernel `7.2.15+kali-amd64`.
+
+### Observed interfaces
+
+`iw dev` showed both interfaces under the same physical wireless device, `phy#0`:
+
+- `wlan0` — managed mode
+- `wlan1` — managed mode
+
+Both interfaces reported the same wiphy number. A separate scan on each interface returned scan results.
+
+### Runtime interface combinations
+
+The runtime `iw list` output advertised:
+
+```
+valid interface combinations:
+ * #{ managed, P2P-client } <= 2, #{ AP, P2P-GO } <= 1,
+   total <= 2, #channels <= 1
+```
+
+This confirms that the loaded driver exposed the expected two-interface combination declaration at runtime.
+
+### DKMS persistence after reboot
+
+DKMS reported `rtl8852au/1.18.0` as installed for `7.2.15+kali-amd64`. The module path resolved to:
+
+```
+/lib/modules/7.2.15+kali-amd64/updates/dkms/8852au.ko.xz
+```
+
+After reboot, the loaded module's `srcversion` matched the installed DKMS module's `srcversion`. This confirms that the DKMS-installed module was the module loaded after reboot.
+
+### What this proves — and what it does not
+
+Confirmed by this update:
+
+- Two managed interface names were exposed simultaneously under one PHY.
+- Each interface independently returned scan results.
+- The runtime interface-combination table advertised up to two managed/P2P-client interfaces, with a maximum total of two interfaces and one channel.
+- The DKMS-installed module remained installed and loaded after reboot.
+
+Not established by these observations:
+
+- Two simultaneous independent WLAN connections.
+- Sustained simultaneous traffic through both interfaces.
+- Reliable operation of every advertised mode combination.
+- Monitor-mode stability or packet injection.
+
+The project therefore documents successful DKMS persistence, two-interface enumeration, independent scan results, and the runtime combination declaration. It does not claim fully validated simultaneous dual-connection operation.
+
+No private SSIDs, passwords, MAC addresses, or other personal network details are included.
