@@ -43,12 +43,13 @@ The source Makefile defaults to `CONFIG_CONCURRENT_MODE = y`; the DKMS build con
 
 The repository contains [rtl8852au-source-bundle.zip](rtl8852au-source-bundle.zip) (approximately 11.25 MB). Use GitHub's **Download raw file** option to retrieve this source archive. Its SHA-256 is recorded in [CHECKSUMS.sha256](CHECKSUMS.sha256).
 
-The separate GitHub [Release v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) includes the uploaded project snapshot RTL8852AU-Abschlussstand-2026-11-27.zip (approximately 11.35 MB). The two ZIP files have different names and contents and should not be treated as interchangeable. Release v0.1.0 is currently marked as a pre-release documentation milestone.
+The separate GitHub [Release v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) includes the uploaded project snapshot RTL8852AU-Abschlussstand-2026-11-27.zip (approximately 11.35 MB). The two ZIP files have different names and contents and should not be treated as interchangeable. Release v0.1.0 is the initial published documentation milestone. GitHub reports it as a normal published release, not a pre-release; its attached ZIP is an older 2026-11-27 snapshot.
 
 The source archive passed an integrity test and contains the rtl8852au-1.18.0 source tree. The firmware checksum included in the archive matches its firmware file. Its original Makefile default is `CONFIG_CONCURRENT_MODE = n`; the repository's source Makefile has the concurrent-mode default enabled, and the preserved patch documents that one-line change. The DKMS build passes the option explicitly.
 
 ## Documentation
 
+- [Draft notes for the next documentation release](RELEASE_NOTES_v0.2.0.md)
 - [Build and installation instructions](BUILD-AND-INSTALL.md)
 - [Project scope and source provenance](PROJECT-SCOPE.md)
 - [Project status](PROJECT-STATUS.md)
