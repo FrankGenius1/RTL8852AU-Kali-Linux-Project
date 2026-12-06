@@ -26,6 +26,26 @@ The source archive's Makefile default is `CONFIG_CONCURRENT_MODE=n`. The explici
 
 The recorded build completed through module linking and BTF generation. It emitted non-fatal compiler warnings, including missing-prototype and enum-conversion warnings. A successful build does not by itself prove simultaneous operation of two interfaces.
 
+## Optional prebuilt module download — Release v0.2.0
+
+Release [v0.2.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.2.0) includes the prebuilt module [8852au-build-2026-12-06.ko](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/download/v0.2.0/8852au-build-2026-12-06.ko).
+
+**Compatibility:** This binary is intended only for the recorded Kali kernel `7.2.15+kali-amd64` on `x86_64`. It is not a universal module for other kernel versions. Check the running kernel before using it:
+
+```bash
+uname -r
+uname -m
+```
+
+Only continue if the output is exactly `7.2.15+kali-amd64` and `x86_64`. Download the asset from the release page, then, from the directory containing the downloaded file, install it with:
+
+```bash
+sudo install -D -m 0644 8852au-build-2026-12-06.ko /lib/modules/$(uname -r)/extra/8852au.ko
+sudo depmod -a
+```
+
+Restart Kali and verify the module using the commands in the verification section below. Do not use this prebuilt module as an update on top of an existing DKMS installation without first checking which module path and package are active. For other kernels, use the source build or DKMS procedure instead.
+
 ## Install the module
 
 The following commands install the built module for the currently running kernel:
