@@ -100,3 +100,42 @@ The following still require separate practical evidence:
 - Packet injection works in a controlled, authorized test.
 
 Do not infer these capabilities solely from the compile flag, module load, or appearance of interface names.
+
+
+## Confirmed DKMS installation — 2026-12-06
+
+The following records the successful DKMS route on the project test system (Kali Linux Rolling 2026.3, kernel `7.2.15+kali-amd64`). It supplements the general installation procedure above.
+
+The DKMS build configuration was set to pass the target kernel version, enable concurrent mode explicitly, and limit compilation to two jobs:
+
+```make
+MAKE="'make' -j2 KVER=$kernelver CONFIG_CONCURRENT_MODE=y"
+```
+
+The package was installed with:
+
+```bash
+sudo dkms install -m rtl8852au -v 1.18.0 --force
+```
+
+DKMS archived the pre-existing module and installed the DKMS-built module at:
+
+```
+/lib/modules/7.2.15+kali-amd64/updates/dkms/8852au.ko.xz
+```
+
+After reboot, `dkms status` continued to report `rtl8852au/1.18.0` as installed for `7.2.15+kali-amd64`. The module was loaded, and its loaded `srcversion` matched the `srcversion` reported for the installed DKMS module.
+
+**Important:** `--force` was used in this recorded installation because a pre-existing module was present. It is not a routine update option; inspect existing DKMS registrations and preserve the current module before using it on another system.
+
+## Updated feature-validation status — 2026-12-06
+
+The following runtime checks have now been completed for the DKMS-installed module:
+
+- `iw dev` showed `wlan0` and `wlan1` in managed mode under the same `phy#0`.
+- A separate scan on each interface returned results.
+- `iw list` advertised up to two managed/P2P-client interfaces, up to one AP/P2P-GO interface, a maximum total of two interfaces, and one channel.
+
+These checks confirm two-interface enumeration, independent scan results, and the runtime interface-combination declaration. They do **not** establish two simultaneous independent WLAN connections or sustained concurrent traffic. Monitor-mode stability and packet injection remain unvalidated. See [DUAL-INTERFACE-OBSERVATIONS.md](DUAL-INTERFACE-OBSERVATIONS.md).
+
+The embedded module version string remains `v1.15.0.1-0-g487ee886.20210714`; it is not the same identifier as the DKMS/source package version `1.18.0`.
