@@ -28,7 +28,7 @@ The extracted driver source directories are inside the source ZIP archive rather
 
 ## Release status
 
-GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) is published as a pre-release documentation milestone. It has one uploaded asset: RTL8852AU-Abschlussstand-2026-11-27.zip (11,345,301 bytes). This is a separate project snapshot, not the same file as the repository's rtl8852au-source-bundle.zip. The release is not presented as a final validated binary-driver release.
+GitHub Release [v0.1.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.1.0) is published as the initial documentation milestone (GitHub reports it as a normal release, not a pre-release). Its sole uploaded asset is an older project snapshot from 2026-11-27 and does not contain the December 6 updates. It has one uploaded asset: RTL8852AU-Abschlussstand-2026-11-27.zip (11,345,301 bytes). This is a separate project snapshot, not the same file as the repository's rtl8852au-source-bundle.zip. The release is not presented as a final validated binary-driver release.
 
 ## Related documentation
 
