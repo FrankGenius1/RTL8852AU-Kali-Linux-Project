@@ -7,6 +7,21 @@
 **Technical research, troubleshooting and documentation collaboration:** ChatGPT (OpenAI), under the personal collaboration name **Genius**, assigned by the project owner.  
 **Report status:** Consolidated record of the project observations available at the time of writing. This is not a claim that every feature has passed a final repeatable test.
 
+
+## Current verified status — 2026-12-06
+
+The latest post-reboot verification is recorded in Section 13 and supersedes earlier pending-validation statements in the historical sections below.
+
+- DKMS package `rtl8852au/1.18.0` remained installed for Kali kernel `7.2.15+kali-amd64` after reboot.
+- The loaded module's `srcversion` matched the installed DKMS module.
+- `wlan0` and `wlan1` appeared in managed mode under the same `phy#0`.
+- Separate scans on both interfaces returned results.
+- Runtime `iw list` advertised up to two managed/P2P-client interfaces, up to one AP/P2P-GO interface, a maximum total of two interfaces, and one channel.
+- Two simultaneous independent WLAN connections, sustained simultaneous traffic, monitor-mode stability, and packet injection remain unverified.
+
+Release v0.2.0 also includes the prebuilt asset `8852au-build-2026-12-06.ko`, intended for the tested `7.2.15+kali-amd64` x86_64 kernel only. Its presence in the release does not establish compatibility with other kernels.
+
+
 ---
 
 ## 1. Project objective
@@ -74,7 +89,7 @@ This is evidence of the build configuration, not proof of successful simultaneou
 
 ## 5. USB recognition and module loading
 
-The module was installed under the recorded kernel's extra-module directory. The recorded module aliases included the adapter's USB ID, `2357:p013f` (USB vendor/product ID: `2357:013f`).
+The module was installed under the recorded kernel's extra-module directory. The recorded module aliases included the adapter's USB ID, `2357:013f` (USB vendor/product ID: `2357:013f`).
 
 The kernel log from the recorded installation showed the driver registering as a USB wireless interface driver. The out-of-tree module and module-verification messages were also noted during loading; these messages are part of the recorded environment and should be considered when assessing module trust and kernel security.
 
