@@ -17,7 +17,9 @@ The latest post-reboot verification is recorded in Section 13 and supersedes ear
 - `wlan0` and `wlan1` appeared in managed mode under the same `phy#0`.
 - Separate scans on both interfaces returned results.
 - Runtime `iw list` advertised up to two managed/P2P-client interfaces, up to one AP/P2P-GO interface, a maximum total of two interfaces, and one channel.
-- Two simultaneous independent WLAN connections, sustained simultaneous traffic, monitor-mode stability, and packet injection remain unverified.
+- Managed mode and monitor mode have both been practically demonstrated in earlier extended tests and are established project findings.
+- Two simultaneous independent WLAN connections and sustained simultaneous traffic remain unverified.
+- Packet injection is a separate feature and is not claimed as verified.
 
 Release v0.2.0 also includes the prebuilt asset `8852au-build-2026-12-06.ko`, intended for the tested `7.2.15+kali-amd64` x86_64 kernel only. Its presence in the release does not establish compatibility with other kernels.
 
@@ -127,8 +129,8 @@ Each feature needs its own practical test record, including the exact configurat
 | Managed-mode state | Both interfaces reported managed in the observation | Observed |
 | Wireless scan on `wlan1` | Scan returned results | Successful in the recorded test |
 | Full simultaneous VIF operation | No complete reproducible test record included here | Not yet conclusively documented |
-| Monitor-mode practical test | No complete final test record included here | Not yet conclusively documented |
-| Packet-injection practical test | No complete final test record included here | Not yet conclusively documented |
+| Monitor mode | Practically demonstrated in earlier extended tests, as confirmed by the project owner | Demonstrated |
+| Packet injection | Separate from monitor-mode support; no completed verification record stated here | Not verified |
 
 The statuses above are deliberately conservative. Driver configuration flags, interface detection and practical validation are distinct types of evidence.
 
@@ -177,7 +179,7 @@ Wireless tests should be conducted only on equipment and networks owned by the t
 
 The project has recorded a driver installation for the RTL8852AU adapter in the Kali Linux 2026.3 environment using kernel `7.2.15+kali-amd64`. The adapter was observed exposing two wireless interfaces, and scanning on `wlan1` was successful in a recorded test.
 
-These observations represent meaningful progress in driver installation and interface investigation. The available record, however, does not establish complete simultaneous VIF operation, monitor-mode operation or packet injection as final, reproducibly validated capabilities for the exact configuration described in this report.
+These observations represent meaningful progress in driver installation and interface investigation. The available record establishes managed-mode and monitor-mode operation through earlier extended practical tests. It does not establish complete simultaneous VIF operation or packet injection as validated capabilities for the exact configuration described in this report.
 
 Further configuration-specific tests and documentation are required before those features can be classified as fully validated.
 
