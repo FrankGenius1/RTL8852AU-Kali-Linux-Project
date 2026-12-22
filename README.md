@@ -35,7 +35,7 @@ The runtime `iw list` output advertised these interface combinations:
 - Maximum total of two interfaces.
 - One channel.
 
-These are meaningful runtime observations of the configured driver. **They do not yet prove sustained simultaneous traffic or two independently connected WLAN sessions.** Monitor-mode stability and packet injection also remain separate, unvalidated tests. No private network names or credentials are included in this project record.
+**Managed mode and monitor mode have both been practically demonstrated with this RTL8852AU driver in earlier extended tests.** They are established project findings and are not pending validation. The current runtime snapshot additionally confirms two managed interfaces under one PHY and successful scans on both. This is separate from proving two independent simultaneous WLAN connections or sustained concurrent traffic, which remain unverified. Packet injection is also a separate feature and is not claimed as verified here. No private network names or credentials are included in this project record.
 
 The source Makefile defaults to `CONFIG_CONCURRENT_MODE = y`; the DKMS build configuration also explicitly passes `CONFIG_CONCURRENT_MODE=y` and limits parallel compilation to two jobs. See [the source-change note](SOURCE-CONCURRENT-MODE-CHANGE.md), [dual-interface observations](DUAL-INTERFACE-OBSERVATIONS.md), and [project status](PROJECT-STATUS.md).
 
