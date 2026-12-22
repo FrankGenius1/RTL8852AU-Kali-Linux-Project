@@ -50,7 +50,7 @@ The statements in the following section that runtime combinations and post-insta
 
 ## Current evidence limits
 
-The following are confirmed:
+Managed mode and monitor mode have both been practically demonstrated with this driver in earlier extended tests. They are established findings, not pending tests. The following additional items are confirmed by the concurrent-interface record:
 - The build command explicitly enabled concurrent mode.
 - Compiler records contained `-DCONFIG_CONCURRENT_MODE`.
 - The resulting module was installed at the kernel's extra-module path.
@@ -133,7 +133,7 @@ Not established by these observations:
 - Two simultaneous independent WLAN connections.
 - Sustained simultaneous traffic through both interfaces.
 - Reliable operation of every advertised mode combination.
-- Monitor-mode stability or packet injection.
+- Packet injection.
 
 The project therefore documents successful DKMS persistence, two-interface enumeration, independent scan results, and the runtime combination declaration. It does not claim fully validated simultaneous dual-connection operation.
 
