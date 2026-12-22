@@ -10,7 +10,8 @@ The latest verified state is a successful DKMS installation and post-reboot runt
 - Separate scans on both interfaces returned results.
 - Runtime `iw list` advertised up to two managed/P2P-client interfaces, up to one AP/P2P-GO interface, a maximum total of two interfaces, and one channel.
 - Two simultaneous independent WLAN connections and sustained simultaneous traffic have not been demonstrated.
-- Monitor-mode stability and packet injection remain unvalidated.
+- Managed mode and monitor mode have both been practically demonstrated in earlier extended tests; neither is an open validation item.
+- Packet injection remains a separate feature and is not claimed as verified.
 
 **Latest published release:** [v0.2.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Project/releases/tag/v0.2.0). It includes `8852au-build-2026-12-06.ko`, intended only for the tested `7.2.15+kali-amd64` x86_64 kernel. Use the source/DKMS workflow for other kernels.
 
@@ -65,7 +66,7 @@ GitHub Release [v0.2.0](https://github.com/FrankGenius1/RTL8852AU-Kali-Linux-Pro
 1. If stronger reproducibility is desired, compare the published source archive byte-for-byte with the exact local source tree used for the December 6 DKMS build.
 2. Optionally perform a clean extraction/build from the published source archive against the target kernel and headers.
 3. Only if desired and without exposing private network details, conduct a controlled test of simultaneous independent WLAN connections and sustained traffic.
-4. Monitor-mode stability and packet injection require separate, authorized practical tests before either feature can be described as validated.
+4. Managed mode and monitor mode are already established by earlier extended practical tests. Packet injection remains a separate feature and requires its own authorized test before it can be described as validated.
 
 ## Source configuration update — 2026-12-05
 
@@ -121,6 +122,6 @@ These results confirm that the installed driver exposed two managed interfaces o
 
 ### Validation boundary
 
-The tests did not establish two simultaneous independent WLAN connections or sustained simultaneous traffic. The interface-combination declaration describes the modes the driver advertises; it is not proof that every combination works reliably in practice. Monitor-mode stability and packet injection have not been validated by this update.
+The tests did not establish two simultaneous independent WLAN connections or sustained simultaneous traffic. The interface-combination declaration describes the modes the driver advertises; it is not proof that every combination works reliably in practice. Managed mode and monitor mode were already demonstrated in earlier extended practical tests; this update does not revoke those findings. Packet injection is a separate feature and is not validated by this update.
 
 No SSIDs, passwords, MAC addresses, or private network details are included. See [DUAL-INTERFACE-OBSERVATIONS.md](DUAL-INTERFACE-OBSERVATIONS.md) for the concise hardware observations.
